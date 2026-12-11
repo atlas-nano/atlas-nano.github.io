@@ -14,9 +14,27 @@
 
 .nav-link {
     transition: 0.2s ease;
+}
+
+/* Light-mode nav colours only; in dark mode the theme's own navbar colours apply. */
+body:not(.dark) .nav-link {
     background-color: #FFF;
 }
 
-.nav-link:not(.js-search):hover {
+body:not(.dark) .nav-link:not(.js-search):hover {
     background-color: #DDD;
+}
+
+.dark .nav-link:not(.js-search):hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+/* Dark mode: swap the black-ink logo for the light-ink version (static/media/logo-dark.png, made from
+   assets/media/logo.png with the design system's tools/make_logo_variants.py). The original <img> keeps its
+   size so the layout does not move; the light logo is drawn in its place. */
+.dark .navbar-brand img {
+    visibility: hidden;
+}
+.dark .navbar-brand {
+    background: url("/media/logo-dark.png") left center / contain no-repeat;
+    background-origin: content-box;
 }
