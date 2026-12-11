@@ -1,0 +1,106 @@
+{{- define "main" -}}
+
+{{/* Research page (content/research/index.md, `type: research`).
+     Each entry of `areas` gets a large number, title, text, a figure (an image in the page folder, shown on a white
+     card in both themes), and its four newest related papers: publications whose title contains any of the area's
+     `keywords`. Papers are numbered like the Publications page: by date over all publications, newest = highest. */}}
+
+{{ $pubs := (where site.RegularPages "Section" "publication").ByDate.Reverse }}
+{{ $total := len $pubs }}
+{{ $s := newScratch }}
+{{ $s.Set "num" dict }}
+{{ range $i, $p := $pubs }}{{ $s.SetInMap "num" $p.RelPermalink (sub $total $i) }}{{ end }}
+
+<div class="universal-wrapper research-page pt-4">
+  <div class="rp-intro">
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.intro }}<p class="rp-lede">{{ . | markdownify }}</p>{{ end }}
+      <nav class="rp-jump" aria-label="Research areas">
+        {{ range $i, $a := .Params.areas }}
+          <a class="btn btn-outline-primary btn-sm mb-1" href="#{{ $a.id }}">{{ add $i 1 }}&nbsp; {{ $a.title }}</a>
+        {{ end }}
+      </nav>
+    </div>
+    {{ with .Resources.GetMatch "approach-cycle.png" }}
+      <div class="rp-card rp-cycle"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
+        alt="Cycle linking electronic structure, structure and thermodynamics"></div>
+    {{ end }}
+  </div>
+
+  {{ range $i, $a := .Params.areas }}
+    {{ $hits := slice }}
+    {{ range $pubs }}
+      {{ $t := lower .Title }}{{ $ok := false }}
+      {{ range $a.keywords }}{{ if in $t (lower .) }}{{ $ok = true }}{{ end }}{{ end }}
+      {{ if $ok }}{{ $hits = $hits | append . }}{{ end }}
+    {{ end }}
+    <section id="{{ $a.id }}" class="rp-area{{ if modBool $i 2 }}{{ else }} rp-flip{{ end }}">
+      <div class="rp-head">
+        <span class="rp-num" aria-hidden="true">{{ add $i 1 }}</span>
+        <h2>{{ $a.title }}</h2>
+      </div>
+      <div class="rp-grid">
+        <div class="rp-text">
+          <p class="rp-lede">{{ $a.text | markdownify }}</p>
+          {{ with $hits }}
+          <div class="rp-papers">
+            <h3>Recent papers</h3>
+            <ol>
+              {{ range first 4 . }}
+                {{ $v := trim (.Params.publication | default "" | markdownify | plainify | htmlUnescape) " \n\t" }}
+                <li value="{{ index ($s.Get "num") .RelPermalink }}">
+                  <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+                  <span class="rp-meta">{{ with $v }}{{ . }}, {{ end }}{{ .Date.Year }}</span>
+                </li>
+              {{ end }}
+            </ol>
+            <a class="rp-more" href="{{ relref $ "/publication" }}">{{ len . }} related papers · All publications →</a>
+          </div>
+          {{ end }}
+        </div>
+        {{ with $.Resources.GetMatch $a.figure }}
+          {{ $img := . }}{{ if gt .Width 1200 }}{{ $img = .Resize "1200x" }}{{ end }}
+          <figure class="rp-fig">
+            <div class="rp-card"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+              alt="{{ $a.caption | plainify }}" loading="lazy"></div>
+            {{ with $a.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+          </figure>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>
+
+<style>
+  .research-page { max-width: 1100px; }
+  .rp-intro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3rem; align-items: center; margin-bottom: 3rem; }
+  .rp-lede { font-size: 1.125rem; line-height: 1.6; }
+  .rp-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .rp-card { background: #fff; border: 1px solid #dee2e6; padding: .5rem; }
+  .rp-card img { display: block; width: 100%; height: auto; }
+  .rp-area { padding: 3rem 0; border-top: 1px solid #dee2e6; scroll-margin-top: 80px; }
+  .rp-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .rp-head h2 { margin: 0; }
+  .rp-num { font-size: 4rem; line-height: 1; font-weight: 500; color: #1565c0; font-variant-numeric: tabular-nums; }
+  .rp-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; }
+  .rp-flip .rp-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .rp-flip .rp-text { order: 2; }
+  .rp-papers h3 { font-size: .8rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #6c757d; margin: 1.5rem 0 .5rem; }
+  .rp-papers ol { padding-left: 2.6em; font-size: .9rem; line-height: 1.45; }
+  .rp-papers li { margin-bottom: .5rem; }
+  .rp-papers li::marker { color: #6c757d; font-variant-numeric: tabular-nums; }
+  .rp-meta { display: block; color: #6c757d; font-style: italic; }
+  .rp-more { font-size: .9rem; font-weight: 500; }
+  .rp-fig { margin: 0; }
+  .rp-fig figcaption { margin-top: .5rem; font-size: .9rem; color: #6c757d; }
+  .dark .rp-area, .dark .rp-card { border-color: #495057; }
+  .dark .rp-num { color: #bbdefb; }
+  .dark .rp-papers h3, .dark .rp-meta, .dark .rp-papers li::marker, .dark .rp-fig figcaption { color: #adb5bd; }
+  @media (max-width: 800px) {
+    .rp-intro, .rp-grid, .rp-flip .rp-grid { grid-template-columns: 1fr; }
+    .rp-flip .rp-text { order: 0; }
+  }
+</style>
+
+{{- end -}}
