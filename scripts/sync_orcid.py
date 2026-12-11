@@ -83,7 +83,10 @@ def near_misses(names, alias):
     """Names sharing a family name with a lab member but matching no alias: for a human to check."""
     fams = {}
     for k, title in alias.items():
-        fams.setdefault(family(title), set()).add(title)
+        last = title.replace(',', ' ').split()[-1]
+        for part in [last] + last.split('-'):        # "Silva-Buarque" also matches "Buarque" and "Silva"
+            if len(norm(part)) > 2:
+                fams.setdefault(norm(part), set()).add(title)
     return sorted({'%s (member? %s)' % (n, ' / '.join(sorted(fams[family(n)])))
                    for n in names if norm(n) not in alias and family(n) in fams})
 

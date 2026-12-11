@@ -4,7 +4,7 @@ authors:
 - Patrick Zeller
 - Sergio Correal
 - Nicolai B. Grosse
-- Ricardo S. Buarque
+- Ricardo Silva-Buarque
 - Sasawat Jamnuch
 - Mauro Gascón
 - Shota Nozaki
