@@ -3,7 +3,7 @@ title: "The purported square ice in bilayer graphene is a nanoscale, monolayer o
 authors:
 - Tod
 - Craig P Schwartz
-- Keith V Lawler 
+- Keith V Lawler
 - David Prendergast
 # author_notes:
 # - "Test1"

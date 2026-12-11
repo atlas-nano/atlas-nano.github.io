@@ -5,7 +5,7 @@ authors:
   - S. Raj
   - R. Lam
   - T. Katayama
-  - T. Pascal
+  - Tod Pascal
   - W.S. Drisdell
   - R. Saykally
   - C.P. Schwartz

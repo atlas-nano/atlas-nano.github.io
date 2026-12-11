@@ -3,7 +3,7 @@ title: "Decoupling Planarizing and Steric Energetics to Accurately Model the Rig
 authors:
   - Andrew T. Kleinschmidt
   - Alexander X. Chen
-  - Robert S. Ramji
+  - Robert Scanlon Ramji
   - Tod Pascal
   - Darren J. Lipomi
 date: "2023-03-09T00:00:00Z"

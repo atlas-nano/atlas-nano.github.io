@@ -2,7 +2,7 @@
 title: "Understanding DNA Based Nanostructures"
 authors:
   - PrabalK. Maiti
-  - TodA. Pascal
+  - Tod Pascal
   - Nagarajan Vaidehi
   - WilliamA. Goddard
 date: "2007-06-01T00:00:00Z"

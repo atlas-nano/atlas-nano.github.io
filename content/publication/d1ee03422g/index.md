@@ -7,7 +7,7 @@ authors:
   - Zhaohui Wu
   - Haodong Liu
   - Mingqian Li
-  - Amanda Chen
+  - Amanda A. Chen
   - Hongpeng Gao
   - Guorui Cai
   - Tod Pascal

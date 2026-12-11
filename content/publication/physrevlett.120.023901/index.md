@@ -3,7 +3,7 @@ title: "Soft X-Ray Second Harmonic Generation as an Interfacial Probe"
 authors:
 - R. K. Lam
 - S. L. Raj
-- T. A. Pascal
+- Tod Pascal
 - C. D. Pemmaraju
 - L. Foglia
 - A. Simoncig

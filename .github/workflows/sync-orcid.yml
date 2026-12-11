@@ -1,0 +1,44 @@
+# Pull new publications from the PI's ORCID record (authors/journal from Crossref) and open a PR.
+# Nothing goes live until the PR is merged; merging triggers publish.yaml as usual.
+name: Sync Publications From ORCID
+
+permissions:
+  contents: write
+  pull-requests: write
+
+on:
+  schedule:
+    - cron: '0 14 * * 1'   # Mondays 14:00 UTC (06:00 PST / 07:00 PDT)
+  workflow_dispatch:
+
+env:
+  ORCID_ID: '0000-0003-2096-1143'
+
+jobs:
+  sync:
+    if: github.repository_owner != 'HugoBlox'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync from ORCID
+        # Standard library only; writes new entries under content/publication/ and the report below.
+        run: python scripts/sync_orcid.py --orcid "$ORCID_ID" --normalize-authors | tee "$RUNNER_TEMP/orcid-report.md"
+      - name: Create Pull Request
+        id: cpr
+        uses: peter-evans/create-pull-request@v5
+        with:
+          commit-message: 'content: sync publications from ORCID'
+          title: Sync latest publications from ORCID
+          body-path: ${{ runner.temp }}/orcid-report.md
+          base: main
+          labels: automated-pr, content
+          branch: orcid-sync-publications
+          delete-branch: true
+      - name: Check outputs
+        if: ${{ steps.cpr.outputs.pull-request-number }}
+        run: echo "Pull Request ${{ steps.cpr.outputs.pull-request-url }}"

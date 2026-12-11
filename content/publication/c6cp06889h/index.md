@@ -1,7 +1,7 @@
 ---
 title: "Thermodynamic origins of the solvent-dependent stability of lithium polysulfides from first principles"
 authors:
-  - Tod A Pascal
+  - Tod Pascal
   - Kevin H. Wujcik
   - Dunyang Rita Wang
   - Nitash P. Balsara

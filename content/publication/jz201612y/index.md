@@ -1,7 +1,7 @@
 ---
 title: "Stability of Positively Charged Solutes in Water: A Transition from Hydrophobic to Hydrophilic"
 authors:
-- Tod A Pascal
+- Tod Pascal
 - Shiang-Tai Lin
 - William Goddard
 - Yousung Jung

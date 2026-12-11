@@ -4,7 +4,7 @@ authors:
   - Haodong Liu
   - John Holoubek
   - Hongyao Zhou
-  - Amanda Chen
+  - Amanda A. Chen
   - Naijen Chang
   - Zhaohui Wu
   - Sicen Yu
