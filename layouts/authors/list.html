@@ -1,0 +1,52 @@
+{{- define "main" -}}
+
+{{/* Author profile page: override of blox-bootstrap v5 layouts/authors/list.html.
+     Adds a full "Publications" list. A paper belongs to this person when its `authors:` contains the profile's
+     display title or any name in the profile's own `authors:` list (the same aliases scripts/sync_orcid.py uses).
+     The theme's term-based list missed most papers because profile folders are first names ("Alexandria")
+     while papers name people in full ("Alexandria Do"). */}}
+
+{{ if not .File }}
+<div class="universal-wrapper pt-3">
+  <h1>{{ .Title }}</h1>
+</div>
+{{ end }}
+
+<section id="profile-page" class="pt-5">
+  <div class="container">
+    {{ if .File }}
+      {{ $widget := "blocks/v1/about.html" }}
+      {{ $username := (path.Base .File.Dir) }}
+      {{ $params := dict "wcPage" $ "wcBlock" . "author" $username }}
+      {{ partial $widget $params }}
+    {{ end }}
+
+    {{/* Publications by this person, newest first. */}}
+    {{ $names := slice .Title }}
+    {{ with .Params.authors }}{{ $names = $names | append . }}{{ end }}
+    {{ $pubs := where (where site.RegularPages "Section" "publication") "Params.authors" "intersect" $names }}
+    {{ if and .File $pubs }}
+    <div id="publications" class="article-widget content-widget-hr">
+      <h3>{{ i18n "publications" | default "Publications" }} <small class="text-muted">({{ len $pubs }})</small></h3>
+      {{ range $index, $item := $pubs.ByDate.Reverse }}
+        {{ partial "functions/render_view" (dict "page" $ "item" $item "view" "citation" "index" $index) }}
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{/* Other content tagged with this author (posts, events, …), as in the theme. */}}
+    {{ $query := where (where .Pages ".IsNode" false) "Section" "ne" "publication" }}
+    {{ if $query }}
+    <div class="article-widget content-widget-hr">
+      <h3>{{ i18n "user_profile_latest" | default "Latest" }}</h3>
+      <ul>
+        {{ range $query }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+{{- end -}}

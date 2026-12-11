@@ -1,0 +1,49 @@
+{{- define "main" -}}
+
+{{/* Publications page: override of blox-bootstrap v5 layouts/_default/list.html for the publication section.
+     Papers from `prior_work_before` (front matter of content/publication/_index.md, default 2017) onward are
+     listed by year; earlier papers sit together under "Prior work". No pagination: every paper is on one page. */}}
+
+{{ partial "page_header.html" . }}
+
+{{ $cut := .Params.prior_work_before | default 2017 }}
+{{ $cutDate := time (printf "%d-01-01" $cut) }}
+{{ $view := .Params.view | default "citation" }}
+{{ $recent := where .RegularPages "Date" "ge" $cutDate }}
+{{ $prior := where .RegularPages "Date" "lt" $cutDate }}
+
+<div class="universal-wrapper">
+  {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
+
+  <nav class="pub-jump mb-4" aria-label="Jump to year">
+    {{ range $recent.GroupByDate "2006" }}
+      <a class="btn btn-outline-primary btn-sm mb-1" href="#year-{{ .Key }}">{{ .Key }}</a>
+    {{ end }}
+    {{ if $prior }}<a class="btn btn-outline-primary btn-sm mb-1" href="#prior-work">Prior work</a>{{ end }}
+  </nav>
+
+  {{ if templates.Exists (printf "partials/views/%s-start.html" (lower $view)) }}
+    {{ partial "functions/render_view" (dict "page" $ "item" . "view" (printf "%s-start" $view) "index" 0) }}
+  {{ end }}
+
+  {{ range $recent.GroupByDate "2006" }}
+    <h2 id="year-{{ .Key }}" class="mt-5 mb-3">{{ .Key }} <small class="text-muted">({{ len .Pages }})</small></h2>
+    {{ range $index, $item := .Pages }}
+      {{ partial "functions/render_view" (dict "page" $ "item" $item "view" $view "index" $index) }}
+    {{ end }}
+  {{ end }}
+
+  {{ with $prior }}
+    <h2 id="prior-work" class="mt-5 mb-1">Prior work <small class="text-muted">({{ len . }})</small></h2>
+    <p class="text-muted mb-3">Papers from before {{ $cut }}.</p>
+    {{ range $index, $item := .ByDate.Reverse }}
+      {{ partial "functions/render_view" (dict "page" $ "item" $item "view" $view "index" $index) }}
+    {{ end }}
+  {{ end }}
+
+  {{ if templates.Exists (printf "partials/views/%s-end.html" (lower $view)) }}
+    {{ partial "functions/render_view" (dict "page" $ "item" . "view" (printf "%s-end" $view) "index" 0) }}
+  {{ end }}
+</div>
+
+{{- end -}}
