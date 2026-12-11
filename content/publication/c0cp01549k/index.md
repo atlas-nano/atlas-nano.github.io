@@ -14,6 +14,6 @@ links:
   - name: Supporting Material
     url: "publication/c0cp01549k/011.c0cp01549k_SM.pdf"
 
-publication: "Phys. Chem. Chem. Phys."
+publication: "Physical Chemistry Chemical Physics"
 publication_types: ["article-journal"]
 ---

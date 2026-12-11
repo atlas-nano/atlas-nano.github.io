@@ -1,0 +1,6 @@
+{{/* One numbered publication row for layouts/publication/list.html. Args: page, item, view, index, group, num. */}}
+  {{ $v := trim (.item.Params.publication | default "" | markdownify | plainify | htmlUnescape) " \n\t" }}
+  <div class="pub-item" data-year="{{ .item.Date.Year }}" data-group="{{ .group }}" data-journal="{{ $v }}">
+    <span class="pub-num">{{ .num }}.</span>
+    <div class="pub-body">{{ partial "functions/render_view" (dict "page" .page "item" .item "view" .view "index" .index) }}</div>
+  </div>

@@ -25,6 +25,6 @@ links:
   - name: Supporting Material
     url: "publication/acsami.3c07224/085.acsami.3c07224.si.pdf"
 
-publication: "ACS Applied Materials &amp; Interfaces"
+publication: "ACS Applied Materials & Interfaces"
 publication_types: ["article-journal"]
 ---
