@@ -10,9 +10,6 @@ main:
   - name: Research
     url: research
     weight: 15
-  - name: Announcements
-    url: announcements
-    weight: 20
   - name: People
     url: people
     weight: 30
