@@ -12,7 +12,10 @@ sections:
       title_accent: touch.
       text: |-
         Interested students, prospective postdoctoral candidates, potential collaborators, and inspired donors are encouraged to reach out!
-      email: tpascal@ucsd.edu
+      # Shown spelled out and assembled only on click, to keep it from address harvesters.
+      email:
+        user: tpascal
+        domain: ucsd.edu
       email_button: Email Prof. Pascal
       phone: 858-534-9307
       address:

@@ -1,6 +1,9 @@
 {{/* Custom block: contact_page. Header, contact details with a building photo, and "Reaching out about" cards.
      content.eyebrow, content.title_lead, content.title_accent, content.text (markdown)
-     content.email, content.phone, content.address: {building, street, city, region, postcode, country},
+     content.email: {user, domain}. The address never appears whole in the HTML: it is shown spelled out
+       ("user [at] domain [dot] tld", with a hidden decoy word), stored reversed in data attributes, and
+       assembled into a mailto: link only when someone clicks the address or the email button.
+     content.phone, content.address: {building, street, city, region, postcode, country},
      content.coordinates: {latitude, longitude}  -> "Directions" link to Google Maps
      content.email_button (default "Email us")
      content.photo: {image (file in assets/media), alt, title, caption}
@@ -8,6 +11,11 @@
      Styles are kept in this file so the block is self-contained. */}}
 {{ $c := .wcBlock.content }}
 {{ $a := $c.address }}
+{{ $rev := "" }}{{ $revd := "" }}
+{{ with $c.email }}
+  {{ range split .user "" }}{{ $rev = printf "%s%s" . $rev }}{{ end }}
+  {{ range split .domain "" }}{{ $revd = printf "%s%s" . $revd }}{{ end }}
+{{ end }}
 {{ $maps := "" }}
 {{ with $c.coordinates }}{{ $maps = printf "https://www.google.com/maps/search/?api=1&query=%s,%s" .latitude .longitude }}{{ end }}
 
@@ -22,7 +30,10 @@
     <div class="ctp-details">
       {{ with $c.email }}
       <div class="ctp-row"><span class="ctp-label">Email</span>
-        <span class="ctp-value"><a href="mailto:{{ . }}">{{ . }}</a></span></div>
+        <span class="ctp-value">
+          <a class="ctp-mail" href="#" data-u="{{ $rev }}" data-d="{{ $revd }}" title="Click to email">{{ .user }}<span class="ctp-x">.nospam</span> [at] {{ replace .domain "." " [dot] " }}</a>
+          <small>Type it with @ and a dot, or click to open your mail app.</small>
+        </span></div>
       {{ end }}
       {{ with $c.phone }}
       <div class="ctp-row"><span class="ctp-label">Phone</span>
@@ -33,7 +44,7 @@
         <address class="ctp-value">{{ .building }}<small>{{ .street }}, {{ .city }}, {{ .region }} {{ .postcode }}</small><small>{{ .country }}</small></address></div>
       {{ end }}
       <div class="ctp-actions">
-        {{ with $c.email }}<a class="btn btn-primary btn-lg" href="mailto:{{ . }}">{{ $c.email_button | default "Email us" }}</a>{{ end }}
+        {{ with $c.email }}<a class="btn btn-primary btn-lg ctp-mail" href="#" data-u="{{ $rev }}" data-d="{{ $revd }}">{{ $c.email_button | default "Email us" }}</a>{{ end }}
         {{ with $maps }}<a class="btn btn-outline-primary btn-lg" href="{{ . }}" target="_blank" rel="noopener">Directions →</a>{{ end }}
       </div>
     </div>
@@ -68,8 +79,21 @@
   {{ end }}
 </div>
 
+<script>
+(function () {
+  var flip = function (s) { return s.split('').reverse().join(''); };
+  document.querySelectorAll('.ctp-mail').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.location.href = 'mailto:' + flip(a.dataset.u) + '\u0040' + flip(a.dataset.d);
+    });
+  });
+})();
+</script>
+
 <style>
   .contact-section { padding: 0 !important; }
+  .ctp-x { display: none; }
   .contact-section > .container { max-width: none; padding: 0; }
   .contact-section > .container > .row { margin: 0; }
   .contact-section .col-12.ctp { padding: 0; }
