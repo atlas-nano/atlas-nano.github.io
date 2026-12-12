@@ -57,8 +57,7 @@ email: ''
 
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
-user_groups:
-  - Grad Students
+user_groups: []
 ---
 
 Starting her PhD on NanoEngineering in 2020, she specializes on plant viral nanoparticles and its use as a delivery platform for agricultural applications. Now she utilizes simulations to understand the molecular processes that explain these molecular processes.

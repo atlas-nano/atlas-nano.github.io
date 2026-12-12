@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position
-role: PhD student, Materials Science and Engineering 
+role: Ph.D. 2026, UC San Diego
 
 # Organizations/Affiliations
 organizations:
@@ -61,7 +61,7 @@ email: ''
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Grad Students
+  - Alumni
 ---
 
 Alex is a 3rd year PhD student and MRSEC fellow studying self-assembling systems. Her current projects involve understanding the entropic structuring of water; isocyanide ligand binding with metal nanoparticle surfaces; and predicting synthesis protocols of patchy nanoparticles.
