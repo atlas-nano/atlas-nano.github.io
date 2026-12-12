@@ -48,6 +48,10 @@ social:
   - icon: linkedin
     icon_pack: fab
     link: https://www.linkedin.com/in/p-abbasi/
+  - icon: book
+    icon_pack: fas
+    link: /author/pedram-abbasi/#publications
+    label: Publications
 # - icon: cv
 #   icon_pack: ai
 #   link: files/cv.pdf

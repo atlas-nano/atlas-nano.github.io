@@ -51,6 +51,12 @@ education:
 
 #email: ''
 
+social:
+  - icon: book
+    icon_pack: fas
+    link: /author/amanda-a.-chen/#publications
+    label: Publications
+
 user_groups:
   - "Alumni: Grad Students"
 ---

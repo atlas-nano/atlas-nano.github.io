@@ -49,6 +49,10 @@ social:
   - icon: google-scholar
     icon_pack: ai
     link: https://scholar.google.com/citations?user=BFfahXYAAAAJ&hl
+  - icon: book
+    icon_pack: fas
+    link: /author/sergio-correal/#publications
+    label: Publications
 # - icon: github
 #   icon_pack: fab
 #   link: https://github.com/gcushen

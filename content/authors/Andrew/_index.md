@@ -24,6 +24,12 @@ organizations:
 
 bio: ''
 
+social:
+  - icon: book
+    icon_pack: fas
+    link: /author/andrew-kleinschmidt/#publications
+    label: Publications
+
 user_groups:
   - "Alumni: Grad Students"
 ---

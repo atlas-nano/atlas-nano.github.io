@@ -1,0 +1,29 @@
+{{/* Override of blox-bootstrap v5 partials/social_links.html (People page and profiles).
+     The theme hid the whole list from screen readers while its links stayed focusable, and gave the icons no names.
+     Each link now has an accessible name and tooltip: the entry's `label`, else a readable name for its icon. */}}
+{{ $names := dict "envelope" "Email" "google-scholar" "Google Scholar" "orcid" "ORCID" "github" "GitHub" "linkedin" "LinkedIn"
+                  "twitter" "Twitter" "x-twitter" "X" "book" "Publications" "globe" "Website" "researchgate" "ResearchGate"
+                  "graduation-cap" "Education" "cv" "CV" "file-alt" "Document" }}
+<ul class="network-icon">
+  {{ range .Params.social }}
+    {{ $pack := or .icon_pack "fas" }}
+    {{ $pack_prefix := $pack }}
+    {{ if in (slice "fab" "fas" "far" "fal") $pack }}
+      {{ $pack_prefix = "fa" }}
+    {{ end }}
+    {{ $link := .link }}
+    {{ $scheme := (urls.Parse $link).Scheme }}
+    {{ $target := "" }}
+    {{ if not $scheme }}
+      {{ $link = .link | relLangURL }}
+    {{ else if in (slice "http" "https") $scheme }}
+      {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+    {{ end }}
+    {{ $name := .label | default (index $names .icon) | default (humanize .icon) }}
+    <li>
+      <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ $name }}" title="{{ $name }}">
+        <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }}" aria-hidden="true"></i>
+      </a>
+    </li>
+  {{end}}
+</ul>

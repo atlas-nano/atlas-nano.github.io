@@ -24,6 +24,12 @@ organizations:
 
 bio: ''
 
+social:
+  - icon: book
+    icon_pack: fas
+    link: /author/john-holoubek/#publications
+    label: Publications
+
 user_groups:
   - "Alumni: Grad Students"
 ---

@@ -42,6 +42,10 @@ social:
   - icon: envelope
     icon_pack: fas
     link: 'mailto:sasawat.jamnuch@nist.gov'
+  - icon: book
+    icon_pack: fas
+    link: /author/sasawat-jamnuch/#publications
+    label: Publications
 # - icon: cv
 #   icon_pack: ai
 #   link: files/cv.pdf

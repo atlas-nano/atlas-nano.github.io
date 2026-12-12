@@ -25,6 +25,12 @@ organizations:
 
 bio: ''
 
+social:
+  - icon: book
+    icon_pack: fas
+    link: /author/mauro-gascon/#publications
+    label: Publications
+
 user_groups:
   - Grad Students
 ---
