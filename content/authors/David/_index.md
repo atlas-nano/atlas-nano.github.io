@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position
-role: PhD student, Nanoengineering
+role: PhD student, Chemical Engineering
 
 # Organizations/Affiliations
 organizations:
