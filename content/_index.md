@@ -54,18 +54,16 @@ sections:
           text: Office space in the SPEC collaboratory in Franklin Antonio Hall.
       results_count: 8
       areas:
-        - label: "Interfacial spectroscopy"
-          keywords: ["electrode", "electrodeposition", "double layer", "air–water", "air-water", "surface structure of water", "solid electrolyte surface", "solid/liquid", "solid–liquid", "aqueous carbonate"]
-        - label: "Energy storage"
-          keywords: ["lithium", "li-ion", "li metal", "li+", "battery", "batteries", "electrolyte", "polysulfide", "solvation", "fast-charging", "ion transport", "vehicular transport", "organo-ionic"]
-        - label: "Nanoparticle interfaces"
-          keywords: ["nanoparticle", "ligand", "isocyanide", "quantum dot", "au(111)", "peptide", "aggregation", "biosensing", "dendrimer", "dna", "glycosylase", "protein", "endothelial", "nanocrystal"]
         - label: "Liquids"
           keywords: ["entropy", "free energ", "phase diagram", "finite concentration", "two-phase thermodynamic", "liquid water", "of liquids", "thermodynamics of"]
-        - label: "X-ray spectroscopy"
-          keywords: ["second harmonic", "nonlinear", "non-linear", "free-electron", "extreme ultraviolet", "x-ray absorption", "core-level", "x-ray spectroscop", "xas"]
-        - label: "Catalysis"
-          keywords: ["catal", "water splitting", "hydrogen evolution", "batio", "ferroelectric", "co₂ reduction", "co2 reduction"]
+        - label: "Interfaces"
+          keywords: ["nanoparticle", "ligand", "isocyanide", "quantum dot", "au(111)", "peptide", "aggregation", "biosensing", "dendrimer", "dna", "glycosylase", "protein", "endothelial", "nanocrystal", "graphitic", "graphene", "hydrophobic", "confine", "air–water", "air-water"]
+        - label: "E-Chem"
+          keywords: ["electrode", "electrodeposition", "double layer", "solid/liquid", "solid–liquid", "catal", "water splitting", "hydrogen evolution", "batio", "ferroelectric", "co₂ reduction", "co2 reduction", "photo"]
+        - label: "E-Storage"
+          keywords: ["lithium", "li-ion", "li metal", "li+", "battery", "batteries", "electrolyte", "polysulfide", "solvation", "fast-charging", "ion transport", "vehicular transport", "organo-ionic"]
+        - label: "Spectroscopy"
+          keywords: ["second harmonic", "nonlinear", "non-linear", "free-electron", "extreme ultraviolet", "x-ray absorption", "core-level", "x-ray spectroscop", "xas", "vibrational", "infrared", "raman", "sum frequency", "sum-frequency"]
     design:
       css_class: splash-section
       spacing:

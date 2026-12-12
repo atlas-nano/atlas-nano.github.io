@@ -5,7 +5,8 @@
      content.slides: fallback slides [{image (file in assets/media), title, text, date: YYYY-MM-DD}], used only when
        there is no Lab Life page (content/lab-life with a photo_timeline block); otherwise its newest events are shown.
      content.slide_count (default 5), content.lab_life_url (default /lab-life/), content.publications_url
-     content.results_count (default 8); content.areas: [{label, keywords: [...]}] tags each paper by its title.
+     content.results_count (default 8). Each card is tagged with the paper's first `research_areas` entry; untagged
+       papers fall back to content.areas: [{label, keywords: [...]}] matched against the title.
      Lab members are the authors matching an author profile's title or a name in its `authors:` list. */}}
 {{ $block := .wcBlock }}
 {{ $c := $block.content }}
@@ -122,6 +123,7 @@
         {{ range . }}
           {{ $title := lower .Title }}
           {{ $tag := "Publication" }}
+          {{ with .Params.research_areas }}{{ $tag = index . 0 }}{{ end }}
           {{ range $c.areas }}
             {{ $a := . }}
             {{ if eq $tag "Publication" }}
