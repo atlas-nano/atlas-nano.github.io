@@ -24,6 +24,6 @@ links:
   - name: Supporting Material
     url: "publication/d1ee03422g/069.d1ee03422g.si.pdf"
 
-publication: "Energy &amp; Environmental Science"
+publication: "Energy & Environmental Science"
 publication_types: ["article-journal"]
 ---

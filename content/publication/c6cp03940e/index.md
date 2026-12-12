@@ -16,6 +16,6 @@ links:
   - name: Supporting Material
     url: "publication/c6cp03940e/036.c6cp03940e1_si.pdf"
 
-publication: "Phys. Chem. Chem. Phys."
+publication: "Physical Chemistry Chemical Physics"
 publication_types: ["article-journal"]
 ---

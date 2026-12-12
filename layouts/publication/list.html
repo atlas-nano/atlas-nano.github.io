@@ -1,0 +1,145 @@
+{{- define "main" -}}
+
+{{/* Publications page: override of blox-bootstrap v5 layouts/_default/list.html for the publication section.
+     - Papers from `prior_work_before` (front matter of content/publication/_index.md, default 2017) onward are
+       listed by year; earlier papers sit together under "Prior work". No pagination.
+     - Every paper is numbered, newest = highest. Numbers are fixed by date order over the whole list, so they
+       do not change when filtering and new papers simply take the next number.
+     - Year, Journal and Research area dropdowns filter the list (combinable; kept in the URL as
+       ?year=…&journal=…&area=…). Areas are the papers' `research_areas` short names, offered in the order of
+       `research_areas` in content/publication/_index.md (default: the Research page's five); the area dropdown is
+       hidden while no paper is tagged.
+       Without JavaScript the full list shows. */}}
+
+{{ partial "page_header.html" . }}
+
+{{ $cut := .Params.prior_work_before | default 2017 }}
+{{ $cutDate := time (printf "%d-01-01" $cut) }}
+{{ $view := .Params.view | default "citation" }}
+{{ $all := .RegularPages.ByDate.Reverse }}
+{{ $total := len $all }}
+{{ $recent := where .RegularPages "Date" "ge" $cutDate }}
+{{ $prior := where .RegularPages "Date" "lt" $cutDate }}
+
+{{/* Number per paper, and paper count per journal. */}}
+{{ $s := newScratch }}
+{{ $s.Set "num" dict }}
+{{ $s.Set "venues" dict }}
+{{ range $i, $p := $all }}
+  {{ $s.SetInMap "num" $p.RelPermalink (sub $total $i) }}
+  {{ $v := trim ($p.Params.publication | default "" | markdownify | plainify | htmlUnescape) " \n\t" }}
+  {{ if $v }}{{ $s.SetInMap "venues" $v (add 1 (index ($s.Get "venues") $v | default 0)) }}{{ end }}
+{{ end }}
+{{ $venueList := slice }}
+{{ range $name, $n := $s.Get "venues" }}{{ $venueList = $venueList | append (dict "name" $name "n" $n) }}{{ end }}
+{{ $venueList = sort (sort $venueList "name") "n" "desc" }}
+{{ $areaOrder := .Params.research_areas | default (slice "Liquids" "Interfaces" "E-Chem" "E-Storage" "Spectroscopy") }}
+{{ $areaList := slice }}
+{{ range $areaOrder }}
+  {{ $name := . }}{{ $n := 0 }}
+  {{ range $all }}{{ if in (.Params.research_areas | default slice) $name }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+  {{ if $n }}{{ $areaList = $areaList | append (dict "name" $name "n" $n) }}{{ end }}
+{{ end }}
+
+<div class="universal-wrapper">
+  {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
+
+  <form class="pub-filters form-inline mb-2" onsubmit="return false" aria-label="Filter publications">
+    <label class="mr-2 mb-2">Year
+      <select class="form-control form-control-sm ml-2" data-filter="year">
+        <option value="">All years</option>
+        {{ range $recent.GroupByDate "2006" }}<option value="{{ .Key }}">{{ .Key }} ({{ len .Pages }})</option>{{ end }}
+        {{ with $prior }}<option value="prior">Prior work, before {{ $cut }} ({{ len . }})</option>{{ end }}
+      </select>
+    </label>
+    <label class="mr-2 mb-2">Journal
+      <select class="form-control form-control-sm ml-2" data-filter="journal">
+        <option value="">All journals</option>
+        {{ range $venueList }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
+      </select>
+    </label>
+    {{ with $areaList }}
+    <label class="mr-2 mb-2">Research area
+      <select class="form-control form-control-sm ml-2" data-filter="area">
+        <option value="">All areas</option>
+        {{ range . }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
+      </select>
+    </label>
+    {{ end }}
+    <button type="button" class="btn btn-link btn-sm mb-2 pub-filters-reset" hidden>Show all</button>
+  </form>
+  <p class="pub-filters-status text-muted small mb-4" aria-live="polite">{{ $total }} papers</p>
+
+  {{ if templates.Exists (printf "partials/views/%s-start.html" (lower $view)) }}
+    {{ partial "functions/render_view" (dict "page" $ "item" . "view" (printf "%s-start" $view) "index" 0) }}
+  {{ end }}
+
+
+  {{ range $recent.GroupByDate "2006" }}
+    <section class="pub-section" data-group="{{ .Key }}">
+      <h2 id="year-{{ .Key }}" class="mt-5 mb-3">{{ .Key }} <small class="text-muted pub-count">({{ len .Pages }})</small></h2>
+      {{ $key := .Key }}
+      {{ range $index, $item := .Pages }}
+        {{ partial "pub-item.html" (dict "page" $ "item" $item "view" $view "index" $index "group" $key "num" (index ($s.Get "num") $item.RelPermalink)) }}
+      {{ end }}
+    </section>
+  {{ end }}
+
+  {{ with $prior }}
+    <section class="pub-section" data-group="prior">
+      <h2 id="prior-work" class="mt-5 mb-1">Prior work <small class="text-muted pub-count">({{ len . }})</small></h2>
+      <p class="text-muted mb-3">Papers from before {{ $cut }}.</p>
+      {{ range $index, $item := .ByDate.Reverse }}
+        {{ partial "pub-item.html" (dict "page" $ "item" $item "view" $view "index" $index "group" "prior" "num" (index ($s.Get "num") $item.RelPermalink)) }}
+      {{ end }}
+    </section>
+  {{ end }}
+
+  {{ if templates.Exists (printf "partials/views/%s-end.html" (lower $view)) }}
+    {{ partial "functions/render_view" (dict "page" $ "item" . "view" (printf "%s-end" $view) "index" 0) }}
+  {{ end }}
+</div>
+
+<style>
+  .pub-item { display: flex; gap: .75rem; align-items: baseline; }
+  .pub-num { flex: none; min-width: 2.75rem; text-align: right; color: #6c757d; font-variant-numeric: tabular-nums; }
+  .pub-body { flex: 1; min-width: 0; }
+  .pub-filters select { max-width: 22rem; }
+</style>
+<script>
+(function () {
+  var form = document.querySelector('.pub-filters'); if (!form) return;
+  var year = form.querySelector('[data-filter=year]'), journal = form.querySelector('[data-filter=journal]');
+  var area = form.querySelector('[data-filter=area]');
+  var reset = form.querySelector('.pub-filters-reset'), status = document.querySelector('.pub-filters-status');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pub-item'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.pub-section'));
+  var params = new URLSearchParams(location.search);
+  if (params.get('year')) year.value = params.get('year');
+  if (params.get('journal')) journal.value = params.get('journal');
+  if (area && params.get('area')) area.value = params.get('area');
+  function apply() {
+    var y = year.value, j = journal.value, a = area ? area.value : '', shown = 0;
+    items.forEach(function (el) {
+      var ok = (!y || el.dataset.group === y) && (!j || el.dataset.journal === j) &&
+               (!a || (el.dataset.areas || '').indexOf('|' + a + '|') !== -1);
+      el.hidden = !ok; if (ok) shown++;
+    });
+    sections.forEach(function (sec) {
+      var vis = sec.querySelectorAll('.pub-item:not([hidden])').length;
+      sec.hidden = vis === 0;
+      var c = sec.querySelector('.pub-count'); if (c) c.textContent = '(' + vis + ')';
+    });
+    status.textContent = (y || j || a) ? 'Showing ' + shown + ' of ' + items.length + ' papers' : items.length + ' papers';
+    reset.hidden = !(y || j || a);
+    var q = new URLSearchParams(); if (y) q.set('year', y); if (j) q.set('journal', j); if (a) q.set('area', a);
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  }
+  year.addEventListener('change', apply); journal.addEventListener('change', apply);
+  if (area) area.addEventListener('change', apply);
+  reset.addEventListener('click', function () { year.value = ''; journal.value = ''; if (area) area.value = ''; apply(); });
+  apply();
+})();
+</script>
+
+{{- end -}}
