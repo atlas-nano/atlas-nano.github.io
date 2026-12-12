@@ -5,8 +5,9 @@
        listed by year; earlier papers sit together under "Prior work". No pagination.
      - Every paper is numbered, newest = highest. Numbers are fixed by date order over the whole list, so they
        do not change when filtering and new papers simply take the next number.
-     - Year, Journal and Research area dropdowns filter the list (combinable; kept in the URL as
-       ?year=…&journal=…&area=…). Areas are the papers' `research_areas` short names, offered in the order of
+     - Year pills (Recent = the last three years, the default; All; each year; Prior work) plus Journal and
+       Research area dropdowns filter the list (combinable; kept in the URL as ?year=…&journal=…&area=…; a link
+       that sets a journal or area without a year opens on All). Areas are the papers' `research_areas` short names, offered in the order of
        `research_areas` in content/publication/_index.md (default: the Research page's five); the area dropdown is
        hidden while no paper is tagged.
        Without JavaScript the full list shows. */}}
@@ -44,31 +45,35 @@
 <div class="universal-wrapper">
   {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
 
-  <form class="pub-filters form-inline mb-2" onsubmit="return false" aria-label="Filter publications">
-    <label class="mr-2 mb-2">Year
-      <select class="form-control form-control-sm ml-2" data-filter="year">
-        <option value="">All years</option>
-        {{ range $recent.GroupByDate "2006" }}<option value="{{ .Key }}">{{ .Key }} ({{ len .Pages }})</option>{{ end }}
-        {{ with $prior }}<option value="prior">Prior work, before {{ $cut }} ({{ len . }})</option>{{ end }}
-      </select>
-    </label>
-    <label class="mr-2 mb-2">Journal
-      <select class="form-control form-control-sm ml-2" data-filter="journal">
-        <option value="">All journals</option>
-        {{ range $venueList }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
-      </select>
-    </label>
-    {{ with $areaList }}
-    <label class="mr-2 mb-2">Research area
-      <select class="form-control form-control-sm ml-2" data-filter="area">
-        <option value="">All areas</option>
-        {{ range . }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
-      </select>
-    </label>
-    {{ end }}
-    <button type="button" class="btn btn-link btn-sm mb-2 pub-filters-reset" hidden>Show all</button>
+  <form class="pub-filters mb-2" onsubmit="return false" aria-label="Filter publications">
+    {{ $years := $recent.GroupByDate "2006" }}
+    {{ $recentKeys := slice }}{{ range first 3 $years }}{{ $recentKeys = $recentKeys | append .Key }}{{ end }}
+    <div class="pub-years" role="group" aria-label="Filter by year" data-recent="{{ delimit $recentKeys "," }}">
+      <button type="button" class="pub-pill" data-year="recent" aria-pressed="true">Recent</button>
+      <button type="button" class="pub-pill" data-year="all" aria-pressed="false">All</button>
+      {{ range $years }}<button type="button" class="pub-pill" data-year="{{ .Key }}" aria-pressed="false" title="{{ len .Pages }} papers">{{ .Key }}</button>{{ end }}
+      {{ with $prior }}<button type="button" class="pub-pill" data-year="prior" aria-pressed="false" title="Before {{ $cut }}: {{ len . }} papers">Prior work</button>{{ end }}
+    </div>
+    <div class="pub-selects form-inline">
+      <label class="mr-3 mb-2">Journal
+        <select class="form-control form-control-sm ml-2" data-filter="journal">
+          <option value="">All journals</option>
+          {{ range $venueList }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
+        </select>
+      </label>
+      {{ with $areaList }}
+      <label class="mr-3 mb-2">Research area
+        <select class="form-control form-control-sm ml-2" data-filter="area">
+          <option value="">All areas</option>
+          {{ range . }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
+        </select>
+      </label>
+      {{ end }}
+      <span class="pub-filters-status text-muted small mb-2 mr-2" aria-live="polite">{{ $total }} papers</span>
+      <button type="button" class="btn btn-link btn-sm mb-2 pub-filters-reset" hidden>Reset</button>
+    </div>
   </form>
-  <p class="pub-filters-status text-muted small mb-4" aria-live="polite">{{ $total }} papers</p>
+  <div class="mb-4"></div>
 
   {{ if templates.Exists (printf "partials/views/%s-start.html" (lower $view)) }}
     {{ partial "functions/render_view" (dict "page" $ "item" . "view" (printf "%s-start" $view) "index" 0) }}
@@ -105,24 +110,42 @@
   .pub-num { flex: none; min-width: 2.75rem; text-align: right; color: #6c757d; font-variant-numeric: tabular-nums; }
   .pub-body { flex: 1; min-width: 0; }
   .pub-filters select { max-width: 22rem; }
+  .pub-years { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .9rem; }
+  .pub-pill { font-family: inherit; font-size: .8rem; font-weight: 500; line-height: 1.5; padding: .05rem .5rem; border-radius: 999px; border: 1px solid #1565c0;
+              color: #1565c0; background: transparent; cursor: pointer; transition: background .15s, color .15s; }
+  .pub-pill:hover { background: rgba(21, 101, 192, .1); }
+  .pub-pill[aria-pressed="true"] { background: #1565c0; color: #fff; }
+  .pub-pill:focus-visible { outline: 2px solid #1565c0; outline-offset: 2px; }
+  .dark .pub-pill { border-color: #90caf9; color: #90caf9; }
+  .dark .pub-pill:hover { background: rgba(144, 202, 249, .12); }
+  .dark .pub-pill[aria-pressed="true"] { background: #90caf9; color: #23252f; }
+  .pub-selects { padding-bottom: .5rem; border-bottom: 1px solid #dee2e6; }
+  .dark .pub-selects { border-color: #495057; }
 </style>
 <script>
 (function () {
   var form = document.querySelector('.pub-filters'); if (!form) return;
-  var year = form.querySelector('[data-filter=year]'), journal = form.querySelector('[data-filter=journal]');
-  var area = form.querySelector('[data-filter=area]');
-  var reset = form.querySelector('.pub-filters-reset'), status = document.querySelector('.pub-filters-status');
+  var yearsBox = form.querySelector('.pub-years'), pills = Array.prototype.slice.call(form.querySelectorAll('.pub-pill'));
+  var recent = (yearsBox.dataset.recent || '').split(',');
+  var journal = form.querySelector('[data-filter=journal]'), area = form.querySelector('[data-filter=area]');
+  var reset = form.querySelector('.pub-filters-reset'), status = form.querySelector('.pub-filters-status');
   var items = Array.prototype.slice.call(document.querySelectorAll('.pub-item'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('.pub-section'));
   var params = new URLSearchParams(location.search);
-  if (params.get('year')) year.value = params.get('year');
   if (params.get('journal')) journal.value = params.get('journal');
   if (area && params.get('area')) area.value = params.get('area');
+  // Default view is Recent (the last three years); a link that picks a journal or area opens on All years.
+  var y = params.get('year') || ((journal.value || (area && area.value)) ? 'all' : 'recent');
+  function inYear(el) {
+    if (y === 'all') return true;
+    if (y === 'recent') return recent.indexOf(el.dataset.group) !== -1;
+    return el.dataset.group === y;
+  }
   function apply() {
-    var y = year.value, j = journal.value, a = area ? area.value : '', shown = 0;
+    var j = journal.value, a = area ? area.value : '', shown = 0;
+    pills.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.year === y)); });
     items.forEach(function (el) {
-      var ok = (!y || el.dataset.group === y) && (!j || el.dataset.journal === j) &&
-               (!a || (el.dataset.areas || '').indexOf('|' + a + '|') !== -1);
+      var ok = inYear(el) && (!j || el.dataset.journal === j) && (!a || (el.dataset.areas || '').indexOf('|' + a + '|') !== -1);
       el.hidden = !ok; if (ok) shown++;
     });
     sections.forEach(function (sec) {
@@ -130,14 +153,15 @@
       sec.hidden = vis === 0;
       var c = sec.querySelector('.pub-count'); if (c) c.textContent = '(' + vis + ')';
     });
-    status.textContent = (y || j || a) ? 'Showing ' + shown + ' of ' + items.length + ' papers' : items.length + ' papers';
-    reset.hidden = !(y || j || a);
-    var q = new URLSearchParams(); if (y) q.set('year', y); if (j) q.set('journal', j); if (a) q.set('area', a);
+    status.textContent = shown === items.length ? items.length + ' papers' : 'Showing ' + shown + ' of ' + items.length + ' papers';
+    reset.hidden = (y === 'recent' && !j && !a);
+    var q = new URLSearchParams(); if (y !== 'recent') q.set('year', y); if (j) q.set('journal', j); if (a) q.set('area', a);
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   }
-  year.addEventListener('change', apply); journal.addEventListener('change', apply);
+  pills.forEach(function (b) { b.addEventListener('click', function () { y = b.dataset.year; apply(); }); });
+  journal.addEventListener('change', apply);
   if (area) area.addEventListener('change', apply);
-  reset.addEventListener('click', function () { year.value = ''; journal.value = ''; if (area) area.value = ''; apply(); });
+  reset.addEventListener('click', function () { y = 'recent'; journal.value = ''; if (area) area.value = ''; apply(); });
   apply();
 })();
 </script>
