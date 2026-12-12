@@ -21,23 +21,20 @@ sections:
           style: outline
       affiliations:
         - name: UC San Diego MRSEC
-          sub: Materials Research Science and Engineering Center
           url: https://mrsec.ucsd.edu/
-        - name: SPEC
-          sub: Sustainable Power and Energy Center · Franklin Antonio Hall
+          logo: affiliations/mrsec.png
+        - name: Sustainable Power and Energy Center (SPEC)
           url: https://spec.ucsd.edu/
-        - name: Chemical & Nano Engineering
-          sub: Jacobs School of Engineering
+          logo: affiliations/spec.png
+        - name: Aiiso Yufeng Li Family Department of Chemical and Nano Engineering
           url: https://cne.ucsd.edu/
-        - name: Materials Science & Engineering
-          sub: Graduate program
+          logo: affiliations/cne.png
+        - name: Program in Materials Science and Engineering
           url: https://matsci.ucsd.edu/
+          logo: affiliations/matsci.png
         - name: Halıcıoğlu Data Science Institute
-          sub: UC San Diego
-          url: https://datascience.ucsd.edu/
-        - name: Chemistry & Biochemistry
-          sub: School of Physical Sciences
-          url: https://chemistryandbiochemistry.ucsd.edu/
+          url: https://datascience.ucsd.edu/faculty-affiliates/
+          logo: affiliations/hdsi.svg
       lab_life_url: /lab-life/
       publications_url: /publication/
       slide_count: 5

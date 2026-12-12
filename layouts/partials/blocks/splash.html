@@ -1,7 +1,7 @@
 {{/* Custom block: splash (home page). Split hero, Lab Life slideshow, affiliations, Recent results rail.
      content.eyebrow, content.title_lead, content.title_accent, content.text (markdown)
      content.actions: [{text, url, style: primary|outline}]
-     content.affiliations: [{name, sub, url}]
+     content.affiliations: [{name, url, logo (file in assets/media; shown on UC San Diego navy, so white or colour logos)}]
      content.slides: fallback slides [{image (file in assets/media), title, text, date: YYYY-MM-DD}], used only when
        there is no Lab Life page (content/lab-life with a photo_timeline block); otherwise its newest events are shown.
      content.slide_count (default 5), content.lab_life_url (default /lab-life/), content.publications_url
@@ -68,9 +68,12 @@
         <p class="splash-affil__label">Affiliated with</p>
         <div class="splash-affil__grid">
           {{ range . }}
-          <a class="splash-affil__item" href="{{ .url }}" target="_blank" rel="noopener">
-            <span class="splash-affil__name">{{ .name }}</span>
-            <span class="splash-affil__sub">{{ .sub }}</span>
+          {{ $src := "" }}
+          {{ with .logo }}{{ with resources.Get (printf "media/%s" .) }}
+            {{ if eq .MediaType.SubType "svg" }}{{ $src = .RelPermalink }}{{ else }}{{ $src = (.Resize "x96 png").RelPermalink }}{{ end }}
+          {{ end }}{{ end }}
+          <a class="splash-affil__item" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}">
+            {{ if $src }}<img src="{{ $src }}" alt="{{ .name }}" loading="lazy">{{ else }}<span class="splash-affil__name">{{ .name }}</span>{{ end }}
           </a>
           {{ end }}
         </div>
