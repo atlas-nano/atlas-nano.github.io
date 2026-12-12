@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position
-role: Undergraduate Internship
+role: Process Engineer in Columbia
 
 # Organizations/Affiliations
 organizations:
@@ -58,7 +58,7 @@ email: ''
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Undergrad Students
+  - Alumni
 ---
 
 I am an undergraduate student currently undertaking an internship at UCSD. I am part of a project focused on studying computational materials, specifically involved in developing electrochemical cells using quantum mechanics and SIESTA software. Our main objective is to understand the electrode-electrolyte interface through advanced computer simulations.

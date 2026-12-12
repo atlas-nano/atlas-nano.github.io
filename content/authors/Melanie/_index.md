@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position
-role: Undergraduate Internship
+role: PhD student at Dartmouth
 
 # Organizations/Affiliations
 organizations:
@@ -61,7 +61,7 @@ email: ''
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Undergrad Students
+  - Alumni
 ---
 
 Melanie obtained her B.S in Pharmacy and Biochemistry from the Universidad Nacional Mayor
