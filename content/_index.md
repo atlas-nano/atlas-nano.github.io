@@ -11,7 +11,7 @@ sections:
       title_lead: Matter, shaken.
       title_accent: Not stirred.
       text: |
-        The **ATLAS Materials Physics Lab** has been a center of excellence for molecular simulations research, teaching, and practice since its founding in 2018.
+        We don't nudge materials science, we shake it up. The **ATLAS Materials Physics Lab** has been a center of excellence for molecular simulations research, teaching, and practice since its founding in 2018.
       actions:
         - text: Read the research →
           url: /research/
