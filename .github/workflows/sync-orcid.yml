@@ -39,6 +39,8 @@ jobs:
           labels: automated-pr, content
           branch: orcid-sync-publications
           delete-branch: true
+          # Ask Tod to review, so GitHub notifies him whenever the sync finds new papers.
+          reviewers: todacp
       - name: Check outputs
         if: ${{ steps.cpr.outputs.pull-request-number }}
         run: echo "Pull Request ${{ steps.cpr.outputs.pull-request-url }}"
