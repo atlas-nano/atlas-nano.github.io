@@ -9,6 +9,7 @@ last_name: Holoubek
 # Username (this should match the folder name) and other spellings used on papers
 authors:
   - John
+  - John Holoubek
   - Jack Holoubek
 
 # Is this the primary user of the site?
