@@ -27,7 +27,7 @@
     {{ $pubs := where (where site.RegularPages "Section" "publication") "Params.authors" "intersect" $names }}
     {{ if and .File $pubs }}
     <div id="publications" class="article-widget content-widget-hr">
-      <h3>{{ i18n "publications" | default "Publications" }} <small class="text-muted">({{ len $pubs }})</small></h3>
+      <h3>{{ i18n "publications" | default "Publications" }}</h3>
       {{ range $index, $item := $pubs.ByDate.Reverse }}
         {{ partial "functions/render_view" (dict "page" $ "item" $item "view" "citation" "index" $index) }}
       {{ end }}
