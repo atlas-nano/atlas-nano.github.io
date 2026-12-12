@@ -1,12 +1,19 @@
 {{/* One research area for layouts/research/single.html.
      Args: page, area (map from content/research/index.md), pubs (all publications, newest first), num (permalink ->
      Publications number), number (optional, shown large), flip (figure on the left), limit (papers shown; 0 = all),
-     compact (smaller heading, for earlier work). */}}
+     compact (smaller heading, for earlier work).
+     A paper belongs to the area when its `research_areas` list contains the area's `short` name; papers without
+     `research_areas` fall back to the area's title `keywords`. */}}
 {{ $a := .area }}
 {{ $hits := slice }}
 {{ range .pubs }}
-  {{ $t := lower .Title }}{{ $ok := false }}
-  {{ range $a.keywords }}{{ if in $t (lower .) }}{{ $ok = true }}{{ end }}{{ end }}
+  {{ $ok := false }}
+  {{ with .Params.research_areas }}
+    {{ $ok = in . $a.short }}
+  {{ else }}
+    {{ $t := lower .Title }}
+    {{ range $a.keywords }}{{ if in $t (lower .) }}{{ $ok = true }}{{ end }}{{ end }}
+  {{ end }}
   {{ if $ok }}{{ $hits = $hits | append . }}{{ end }}
 {{ end }}
 {{ $shown := $hits }}{{ if gt .limit 0 }}{{ $shown = first .limit $hits }}{{ end }}
@@ -21,7 +28,7 @@
   <div class="rp-grid">
     <div class="rp-text">
       <p class="rp-lede">{{ $a.text | markdownify }}</p>
-      {{ if $fig }}{{ partial "research-papers.html" (dict "shown" $shown "hits" $hits "num" $num "compact" .compact "page" .page) }}{{ end }}
+      {{ if $fig }}{{ partial "research-papers.html" (dict "shown" $shown "hits" $hits "num" $num "compact" .compact "page" .page "area" $a.short) }}{{ end }}
     </div>
     {{ if $fig }}
       {{ $img := $fig }}{{ if gt $fig.Width 1200 }}{{ $img = $fig.Resize "1200x" }}{{ end }}
@@ -31,7 +38,7 @@
         {{ with $a.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
       </figure>
     {{ else }}
-      {{ partial "research-papers.html" (dict "shown" $shown "hits" $hits "num" $num "compact" .compact "page" .page) }}
+      {{ partial "research-papers.html" (dict "shown" $shown "hits" $hits "num" $num "compact" .compact "page" .page "area" $a.short) }}
     {{ end }}
   </div>
 </section>

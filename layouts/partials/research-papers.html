@@ -1,4 +1,4 @@
-{{/* Paper list for a research area. Args: shown, hits, num (permalink -> number), compact, page. */}}
+{{/* Paper list for a research area. Args: shown, hits, num (permalink -> number), compact, page, area (short name; pre-selects the Publications filter). */}}
 {{ $num := .num }}
 {{ with .shown }}
 <div class="rp-papers">
@@ -12,6 +12,6 @@
       </li>
     {{ end }}
   </ol>
-  {{ if not $.compact }}<a class="rp-more" href="{{ relref $.page "/publication" }}">{{ len $.hits }} related papers · All publications →</a>{{ end }}
+  {{ if not $.compact }}<a class="rp-more" href="{{ relref $.page "/publication" }}{{ with $.area }}?area={{ . | urlquery }}{{ end }}">{{ len $.hits }} {{ with $.area }}{{ . }} {{ end }}papers on the Publications page →</a>{{ end }}
 </div>
 {{ end }}

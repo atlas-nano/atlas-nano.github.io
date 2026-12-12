@@ -1,7 +1,7 @@
 {{- define "main" -}}
 
 {{/* Research page (content/research/index.md, `type: research`).
-     Current areas (numbered): large number, title, text, a figure (an image in the page folder, on a white card in both
+     Current areas (numbered, jump buttons use each area's `short` name): large number, title, text, a figure (an image in the page folder, on a white card in both
      themes) and the four newest related papers: publications whose title contains any of the area's `keywords`.
      Areas without `figure` show text and papers side by side. Areas with `earlier: true` go to an "Earlier work"
      section at the end, unnumbered, with all their papers. Papers are numbered like the Publications page:
@@ -23,7 +23,7 @@
       {{ with .Params.intro }}<p class="rp-lede">{{ . | markdownify }}</p>{{ end }}
       <nav class="rp-jump" aria-label="Research areas">
         {{ range $i, $a := $current }}
-          <a class="btn btn-outline-primary btn-sm mb-1" href="#{{ $a.id }}">{{ add $i 1 }}&nbsp; {{ $a.title }}</a>
+          <a class="btn btn-outline-primary btn-sm mb-1" href="#{{ $a.id }}">{{ add $i 1 }}&nbsp; {{ $a.short | default $a.title }}</a>
         {{ end }}
       </nav>
     </div>
