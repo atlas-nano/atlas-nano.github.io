@@ -5,7 +5,10 @@
        listed by year; earlier papers sit together under "Prior work". No pagination.
      - Every paper is numbered, newest = highest. Numbers are fixed by date order over the whole list, so they
        do not change when filtering and new papers simply take the next number.
-     - Year and Journal dropdowns filter the list (combinable; kept in the URL as ?year=…&journal=…).
+     - Year, Journal and Research area dropdowns filter the list (combinable; kept in the URL as
+       ?year=…&journal=…&area=…). Areas are the papers' `research_areas` short names, offered in the order of
+       `research_areas` in content/publication/_index.md (default: the Research page's five); the area dropdown is
+       hidden while no paper is tagged.
        Without JavaScript the full list shows. */}}
 
 {{ partial "page_header.html" . }}
@@ -30,6 +33,13 @@
 {{ $venueList := slice }}
 {{ range $name, $n := $s.Get "venues" }}{{ $venueList = $venueList | append (dict "name" $name "n" $n) }}{{ end }}
 {{ $venueList = sort (sort $venueList "name") "n" "desc" }}
+{{ $areaOrder := .Params.research_areas | default (slice "Liquids" "Interfaces" "E-Chem" "E-Storage" "Spectroscopy") }}
+{{ $areaList := slice }}
+{{ range $areaOrder }}
+  {{ $name := . }}{{ $n := 0 }}
+  {{ range $all }}{{ if in (.Params.research_areas | default slice) $name }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+  {{ if $n }}{{ $areaList = $areaList | append (dict "name" $name "n" $n) }}{{ end }}
+{{ end }}
 
 <div class="universal-wrapper">
   {{ with .Content }}<div class="article-style">{{ . }}</div>{{ end }}
@@ -48,6 +58,14 @@
         {{ range $venueList }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
       </select>
     </label>
+    {{ with $areaList }}
+    <label class="mr-2 mb-2">Research area
+      <select class="form-control form-control-sm ml-2" data-filter="area">
+        <option value="">All areas</option>
+        {{ range . }}<option value="{{ .name }}">{{ .name }} ({{ .n }})</option>{{ end }}
+      </select>
+    </label>
+    {{ end }}
     <button type="button" class="btn btn-link btn-sm mb-2 pub-filters-reset" hidden>Show all</button>
   </form>
   <p class="pub-filters-status text-muted small mb-4" aria-live="polite">{{ $total }} papers</p>
@@ -92,16 +110,19 @@
 (function () {
   var form = document.querySelector('.pub-filters'); if (!form) return;
   var year = form.querySelector('[data-filter=year]'), journal = form.querySelector('[data-filter=journal]');
+  var area = form.querySelector('[data-filter=area]');
   var reset = form.querySelector('.pub-filters-reset'), status = document.querySelector('.pub-filters-status');
   var items = Array.prototype.slice.call(document.querySelectorAll('.pub-item'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('.pub-section'));
   var params = new URLSearchParams(location.search);
   if (params.get('year')) year.value = params.get('year');
   if (params.get('journal')) journal.value = params.get('journal');
+  if (area && params.get('area')) area.value = params.get('area');
   function apply() {
-    var y = year.value, j = journal.value, shown = 0;
+    var y = year.value, j = journal.value, a = area ? area.value : '', shown = 0;
     items.forEach(function (el) {
-      var ok = (!y || el.dataset.group === y) && (!j || el.dataset.journal === j);
+      var ok = (!y || el.dataset.group === y) && (!j || el.dataset.journal === j) &&
+               (!a || (el.dataset.areas || '').indexOf('|' + a + '|') !== -1);
       el.hidden = !ok; if (ok) shown++;
     });
     sections.forEach(function (sec) {
@@ -109,13 +130,14 @@
       sec.hidden = vis === 0;
       var c = sec.querySelector('.pub-count'); if (c) c.textContent = '(' + vis + ')';
     });
-    status.textContent = (y || j) ? 'Showing ' + shown + ' of ' + items.length + ' papers' : items.length + ' papers';
-    reset.hidden = !(y || j);
-    var q = new URLSearchParams(); if (y) q.set('year', y); if (j) q.set('journal', j);
+    status.textContent = (y || j || a) ? 'Showing ' + shown + ' of ' + items.length + ' papers' : items.length + ' papers';
+    reset.hidden = !(y || j || a);
+    var q = new URLSearchParams(); if (y) q.set('year', y); if (j) q.set('journal', j); if (a) q.set('area', a);
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
   }
   year.addEventListener('change', apply); journal.addEventListener('change', apply);
-  reset.addEventListener('click', function () { year.value = ''; journal.value = ''; apply(); });
+  if (area) area.addEventListener('change', apply);
+  reset.addEventListener('click', function () { year.value = ''; journal.value = ''; if (area) area.value = ''; apply(); });
   apply();
 })();
 </script>
