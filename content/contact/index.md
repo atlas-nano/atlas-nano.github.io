@@ -51,7 +51,7 @@ sections:
           title: Collaborators and supporters
           text: Much of our work is done with experimental groups in spectroscopy and electrochemistry. Tell us the measurement and the question. Gifts that support students and computing are warmly welcomed.
       codes:
-        title: Codes
+        title: Codes/Data
         text: Our simulation codes, databases and the data behind our papers are open on GitHub.
         org_url: https://github.com/atlas-nano
         org_label: github.com/atlas-nano
