@@ -6,6 +6,7 @@ authors:
 - William A. Goddard
 - Hyungjun Kim
 date: "2013-01-24T00:00:00Z"
+research_areas: [Liquids]
 doi: "10.1021/jp310422q"
 abstract: "Water-soluble polymers such as polyethylene glycol (PEG) are critical components of industrial processes ranging from drug delivery to water purification. However, the understanding of the microscopic structure of these polymers in water and of the thermodynamics of the mixtures is limited because available experimental techniques (such as SLS and SANS) give little information about conformations and provide even the radius of gyration only in the dilute limit (<∼5 wt % PEG). 
 

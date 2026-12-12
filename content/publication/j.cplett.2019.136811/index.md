@@ -5,11 +5,12 @@ authors:
   - S. Raj
   - R. Lam
   - T. Katayama
-  - T. Pascal
+  - Tod Pascal
   - W.S. Drisdell
   - R. Saykally
   - C.P. Schwartz
 date: "2019-12-01T00:00:00Z"
+research_areas: [Spectroscopy]
 doi: "10.1016/j.cplett.2019.136811"
 abstract: ""
 links:

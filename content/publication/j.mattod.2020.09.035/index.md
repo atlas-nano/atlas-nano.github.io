@@ -4,7 +4,7 @@ authors:
   - Haodong Liu
   - John Holoubek
   - Hongyao Zhou
-  - Amanda Chen
+  - Amanda A. Chen
   - Naijen Chang
   - Zhaohui Wu
   - Sicen Yu
@@ -14,6 +14,7 @@ authors:
   - Tod Pascal
   - Ping Liu
 date: "2021-01-01T00:00:00Z"
+research_areas: [E-Storage]
 doi: "10.1016/j.mattod.2020.09.035"
 abstract: ""
 links:

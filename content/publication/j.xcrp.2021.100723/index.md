@@ -3,7 +3,7 @@ title: "Complete inhibition of a polyol nucleation by a micromolar biopolymer ad
 authors:
   - Xin Wen
   - Sen Wang
-  - Robert Ramji
+  - Robert Scanlon Ramji
   - Luke O. Butler
   - Yelena Bagdagulyan
   - Audrey Kishishita
@@ -13,6 +13,7 @@ authors:
   - William A. Goddard
   - Tod Pascal
 date: "2022-02-01T00:00:00Z"
+research_areas: [Liquids, Interfaces]
 doi: "10.1016/j.xcrp.2021.100723"
 abstract: ""
 links:

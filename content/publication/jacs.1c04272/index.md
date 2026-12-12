@@ -3,7 +3,7 @@ title: "Stereoselective Growth of Small Molecule Patches on Nanoparticles"
 authors:
   - Jiajing Zhou
   - Matthew N. Creyer
-  - Amanda Chen
+  - Amanda A. Chen
   - Wonjun Yim
   - René P. M. Lafleur
   - Tengyu He
@@ -15,6 +15,7 @@ authors:
   - Frank Caruso
   - Jesse V. Jokerst
 date: "2021-08-11T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1021/jacs.1c04272"
 abstract: ""
 links:

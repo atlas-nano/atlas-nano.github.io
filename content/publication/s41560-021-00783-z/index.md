@@ -13,6 +13,7 @@ authors:
 - Zheng Chen
 - Ping Liu
 date: "2021-02-25T00:00:00Z"
+research_areas: [E-Storage]
 doi: "10.1038/s41560-021-00783-z"
 abstract: "Lithium metal batteries hold promise for pushing cell-level energy densities beyond 300 Wh kg⁻¹ while operating at ultra-low temperatures (below −30 °C). Batteries capable of both charging and discharging at these temperature extremes are highly desirable due to their inherent reduction in the need for external warming.
 

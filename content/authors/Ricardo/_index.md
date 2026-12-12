@@ -9,6 +9,7 @@ last_name: Silva-Buarque
 # Username (this should match the folder name)
 authors:
   - Ricardo
+  - Ricardo S. Buarque
 
 # Is this the primary user of the site?
 superuser: false

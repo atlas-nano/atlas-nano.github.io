@@ -23,6 +23,7 @@ authors:
 - Walter S. Drisdell
 - Richard J. Saykally
 date: "2021-08-24T00:00:00Z"
+research_areas: [Spectroscopy, Interfaces]
 doi: "10.1103/physrevlett.127.096801"
 abstract: "Charge transport processes at interfaces play a crucial role in many processes. Here, the first soft x-ray second harmonic generation (SXR SHG) interfacial spectrum of a buried interface (boron–Parylene N) is reported. SXR SHG shows distinct spectral features that are not observed in x-ray absorption spectra, demonstrating its extraordinary interfacial sensitivity.
 

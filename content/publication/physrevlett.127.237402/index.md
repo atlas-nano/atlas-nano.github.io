@@ -22,6 +22,7 @@ authors:
   - Alfred Zong
   - Michael Zuerch
 date: "2021-11-30T00:00:00Z"
+research_areas: [Spectroscopy]
 doi: "10.1103/physrevlett.127.237402"
 abstract: ""
 links:

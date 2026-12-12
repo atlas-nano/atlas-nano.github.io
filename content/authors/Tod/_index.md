@@ -12,6 +12,8 @@ authors:
   - Tod Pascal
   - admin
   - Tod A. Pascal
+  - T. A. Pascal
+  - T. Pascal
 
 # Is this the primary user of the site?
 superuser: true

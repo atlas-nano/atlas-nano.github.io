@@ -9,6 +9,7 @@ authors:
 - Tod Pascal
 - Richard J. Saykally
 date: "2023-10-18T00:00:00Z"
+research_areas: [Interfaces, Spectroscopy]
 doi: "10.1021/jacs.3c05093"
 abstract: "In the course of our investigations of the adsorption of ions to the air−water interface, we previously reported the surprising result that doubly charged carbonate anions exhibit a stronger surface affinity than singly charged bicarbonate anions. In contrast to monovalent, weakly hydrated anions, which generally show enhanced concentrations in the interfacial region, multivalent (and strongly hydrated) anions are expected to show a much weaker surface propensity.
 

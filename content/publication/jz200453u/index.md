@@ -5,6 +5,7 @@ authors:
 - Christopher Boxe
 - William A Goddard
 date: "2011-06-16T00:00:00Z"
+research_areas: [E-Storage, Liquids]
 doi: "10.1021/jz200453u"
 abstract: "The search for cheap, renewable energy sources to replace fossil fuels has identified hydrogen gas (H₂) as the most promising, particularly for transportation. However, despite intense research efforts to find reliable storage materials, current practical technologies store only 1.3 wt % H₂ at 270 K, far short of the U.S. DOE targets.
 

@@ -5,6 +5,7 @@ authors:
 - Tod Pascal
 - William A. Goddard
 date: "2011-12-01T00:00:00Z"
+research_areas: [E-Storage]
 doi: "10.1021/jp209541e"
 abstract: "We designed 14 new covalent organic frameworks (COFs), which are expected to adsorb large amounts of methane (CH<sub>4</sub>) at 298 K and up to 300 bar. We have calculated their delivery uptake using grand canonical Monte Carlo (GCMC) simulations. We also report their thermodynamic stability based on 7.5 ns molecular dynamics simulations. 
 
