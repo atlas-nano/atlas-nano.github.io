@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position TODO:
-role: PhD student
+role: PhD student, Materials Science and Engineering
 
 # Organizations/Affiliations
 organizations:
