@@ -16,12 +16,12 @@ authors:
 superuser: false
 
 # Role/position
-role: Postdoctoral Fellow, Stanford University
+role: Incoming Assistant Professor, Materials Science and Engineering, UC Berkeley
 
 # Organizations/Affiliations
 organizations:
-  - name: Stanford University
-    url: ''
+  - name: UC Berkeley
+    url: 'https://mse.berkeley.edu/'
 
 bio: ''
 

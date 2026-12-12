@@ -17,12 +17,12 @@ authors:
 superuser: true
 
 # Role/position
-role: Associate Professor of NanoEngineering and Chemical Engineering
+role: Associate Professor of Chemical and Nano Engineering
 
 # Organizations/Affiliations
 organizations:
-  - name: UC San Diego
-    url: ''
+  - name: Aiiso Yufeng Li Family Department of Chemical and Nano Engineering, UC San Diego
+    url: 'https://cne.ucsd.edu/'
 
 # Short bio (displayed in user profile at end of posts) # TODO:
 bio:

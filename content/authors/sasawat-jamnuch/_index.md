@@ -18,8 +18,8 @@ role: Postdoctoral Researcher
 
 # Organizations/Affiliations
 organizations:
-  - name: NIST
-    url: 'https://www.nist.gov/'
+  - name: UC San Diego
+    url: 'https://www.ucsd.edu/'
 
 # Short bio (displayed in user profile at end of posts)
 bio: A Chemical Engineering graduate from UC San Diego, Sasawat Jamnuch excels in surface and interfacial science, focusing on non-linear optics in the x-ray regime. He's currently developing a simulation method within the DFT framework for layered materials and larger systems. Outside the lab, Sasawat indulges in exploring the culinary world and fine dining.
@@ -35,7 +35,6 @@ education:
   courses:
     - course: B.S. in Chemical Engineering
       institution: UC San Diego
-      year: [Graduation Year]
 
 # Social/Academic Networking TODO:
 social:
