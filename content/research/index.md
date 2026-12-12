@@ -13,7 +13,7 @@ intro: "We use molecular simulation to connect three descriptions of a material:
 areas:
   - id: liquids
     short: Liquids
-    title: "Structure and Thermodynamics of Liquids"
+    title: "Condensed Phase Structure and Thermodynamics"
     figure: liquid-thermodynamics.png
     text: "We develop fast, accurate routes to the structure and thermodynamics of liquids from simulation. Recent work compares structural and dynamical estimators of the excess entropy of water across its phase diagram, and introduces SCOPE, a workflow that recovers speciation free energies in concentrated electrolytes despite finite simulation sizes and predicts the solubility of LiCl."
     caption: "Left: the SCOPE workflow for concentrated electrolytes (J. Chem. Phys. 2026, doi:10.1063/5.0322052; arXiv:2601.17244). Right: the phase diagram of CO₂ from simulation (dashed) against experiment (solid) (J. Chem. Phys. 2021, doi:10.1063/5.0054314)."
