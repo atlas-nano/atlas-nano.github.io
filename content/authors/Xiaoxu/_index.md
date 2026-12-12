@@ -46,7 +46,7 @@ education:
 social:
   - icon: envelope
     icon_pack: fas
-    link: 'xiruan@ucsd.edu'
+    link: 'mailto:xiruan@ucsd.edu'
   # - icon: twitter
   #   icon_pack: fab
   #   link: https://twitter.com/GeorgeCushen
@@ -56,6 +56,10 @@ social:
   # - icon: github
   #   icon_pack: fab
   #   link: https://github.com/gcushen
+  - icon: book
+    icon_pack: fas
+    link: /author/xiaoxu-ruan/#publications
+    label: Publications
 # Link to a PDF of your resume/CV from the About widget.
 # To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
 # - icon: cv

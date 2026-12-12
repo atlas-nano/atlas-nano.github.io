@@ -17,7 +17,7 @@ authors:
 superuser: false
 
 # Role/position
-role: PhD student, Nanoengineering 
+role: Ph.D. 2026, UC San Diego
 
 # Organizations/Affiliations
 organizations:
@@ -61,6 +61,10 @@ social:
   - icon: github
     icon_pack: fab
     link: https://github.com/rramji
+  - icon: book
+    icon_pack: fas
+    link: /author/robert-scanlon-ramji/#publications
+    label: Publications
 # Link to a PDF of your resume/CV from the About widget.
 # To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
 # - icon: cv
@@ -73,7 +77,7 @@ email: ''
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Grad Students
+  - "Alumni: Grad Students"
 ---
 
 Robert is a PhD student in Nanoengineering at UC San Diego, co-advised by Prof. Tod Pascal and Prof. Darren Lipomi, working on atomistic simulations of polymer systems, polymer-bio interfaces, and other organic molecular systems. He is interested in using simulation as a computational microscope to understand nanoscale phenomena, and in high-throughput endeavors toward materials design. Robert is also interested in creating platforms for more efficient research and education. Robert collaborates extensively with the Laboratory for Emerging Intelligence in the CSE department of UC San Diego and with Prof. Moon Sung Kang at Sogang University, and was previously a guest researcher in the group of Prof. Bill Goddard at the California Institute of Technology. Robert earned his B.S. in Nanoengineering and his B.A. in Chinese Studies from UC San Diego in 2020. He studied abroad at Fudan University in Shanghai in 2017, and speaks Mandarin. Robert is a MRSEC-supported trainee in IRG-2 of UC San Diego's MRSEC (NSF Award Number DMR-2011924).

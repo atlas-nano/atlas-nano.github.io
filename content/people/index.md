@@ -11,13 +11,17 @@ sections:
       # Choose which groups/teams of users to display.
       #   Edit `user_groups` in each user's profile to add them to one or more of these groups.
       user_groups:
-          - Principal Investigators
-          - Researchers
+          - PI
+          - Postdocs
           - Grad Students
           - Undergrad Students
           - Administration
           - Visitors
-          - Alumni
+          - "Alumni: Grad Students"
+          - "Alumni: Masters Students"
+          - "Alumni: Undergrads"
+          - "Alumni: Visitors"
+          - "Alumni: High Schoolers"
       sort_by: Params.last_name
       sort_ascending: true
     design:

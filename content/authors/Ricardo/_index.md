@@ -15,7 +15,7 @@ authors:
 superuser: false
 
 # Role/position TODO:
-role: PhD student
+role: PhD student, Materials Science and Engineering
 
 # Organizations/Affiliations
 organizations:
@@ -48,6 +48,10 @@ social:
   # - icon: github
   #   icon_pack: fab
   #   link: https://github.com/gcushen
+  - icon: book
+    icon_pack: fas
+    link: /author/ricardo-silva-buarque/#publications
+    label: Publications
 # Link to a PDF of your resume/CV from the About widget.
 # To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
 # - icon: cv

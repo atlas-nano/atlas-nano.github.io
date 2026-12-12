@@ -14,7 +14,7 @@ authors:
 superuser: false
 
 # Role/position
-role: PhD student, Materials Science and Engineering 
+role: Ph.D. 2026, UC San Diego
 
 # Organizations/Affiliations
 organizations:
@@ -49,6 +49,10 @@ social:
   # - icon: github
   #   icon_pack: fab
   #   link: https://github.com/gcushen
+  - icon: book
+    icon_pack: fas
+    link: /author/alexandria-do/#publications
+    label: Publications
 # Link to a PDF of your resume/CV from the About widget.
 # To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
 # - icon: cv
@@ -61,7 +65,7 @@ email: ''
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
 user_groups:
-  - Grad Students
+  - "Alumni: Grad Students"
 ---
 
 Alex is a 3rd year PhD student and MRSEC fellow studying self-assembling systems. Her current projects involve understanding the entropic structuring of water; isocyanide ligand binding with metal nanoparticle surfaces; and predicting synthesis protocols of patchy nanoparticles.
