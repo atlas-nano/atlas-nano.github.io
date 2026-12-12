@@ -1,5 +1,5 @@
 ---
-title: Tour
+title: Lab Life
 date: 2024-04-26
 
 type: landing
@@ -74,7 +74,7 @@ sections:
   - block: photo_timeline
     # Group gatherings (photos in this folder) and milestones. Newest first.
     content:
-      title: Life in the lab
+      title: Lab Life
       subtitle: Dinners, beach volleyball, white elephants, and the occasional server.
       events:
         - date: 2026-12-09

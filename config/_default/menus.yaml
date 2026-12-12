@@ -4,8 +4,8 @@
 #   The weight parameter defines the order that the links will appear in.
 
 main:
-  - name: Tour
-    url: tour
+  - name: Lab Life
+    url: lab-life
     weight: 10
   - name: Announcements
     url: announcements
