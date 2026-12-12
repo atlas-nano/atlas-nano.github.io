@@ -8,6 +8,7 @@
      content.email_button (default "Email us")
      content.photo: {image (file in assets/media), alt, title, caption}
      content.cards_title, content.cards_subtitle, content.cards: [{tag, title, text, link_text, link_url}]
+     content.codes: {title, text, org_url, org_label, repos: [{name, url, text}]}  -> "Codes" section
      Styles are kept in this file so the block is self-contained. */}}
 {{ $c := .wcBlock.content }}
 {{ $a := $c.address }}
@@ -77,6 +78,26 @@
     </div>
   </section>
   {{ end }}
+
+  {{ with $c.codes }}
+  <section class="ctp-codes" aria-labelledby="ctp-codes-title">
+    <div class="ctp-codes__head">
+      <div>
+        <h2 id="ctp-codes-title">{{ .title | default "Codes" }}</h2>
+        {{ with .text }}<p class="ctp-why__sub">{{ . }}</p>{{ end }}
+      </div>
+      {{ with .org_url }}<a class="btn btn-outline-primary btn-lg ctp-codes__org" href="{{ . }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> {{ $.wcBlock.content.codes.org_label | default "GitHub" }} →</a>{{ end }}
+    </div>
+    <div class="ctp-repos">
+      {{ range .repos }}
+      <a class="ctp-repo" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="ctp-repo__name"><i class="fas fa-code-branch" aria-hidden="true"></i> {{ .name }}</span>
+        <span class="ctp-repo__text">{{ .text }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
 </div>
 
 <script>
@@ -129,7 +150,19 @@
   .ctp-card h3 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--ct-ink); }
   .ctp-card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ct-muted); }
   .ctp-card a { margin-top: auto; padding-top: 10px; font-size: 14px; color: var(--ct-brand) !important; }
+  .ctp-codes { padding: 56px 56px 64px; border-top: 1px solid var(--ct-hairline); }
+  .ctp-codes__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
+  .ctp-codes h2 { margin: 0 0 6px; font-size: 32px; font-weight: 700; letter-spacing: -.02em; color: var(--ct-ink); }
+  .ctp-codes__org { margin-left: auto; margin-bottom: 28px; }
+  .ctp-repos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
+  .ctp-repo { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border: 1px solid var(--ct-hairline); border-radius: 4px; background: var(--ct-surface); color: var(--ct-ink) !important; text-decoration: none !important; transition: border-color .2s ease, transform .2s ease; }
+  .ctp-repo:hover, .ctp-repo:focus-visible { border-color: var(--ct-brand); transform: translateY(-2px); }
+  .ctp-repo__name { font-family: var(--font-family-monospace); font-size: 15px; font-weight: 600; color: var(--ct-brand); }
+  .ctp-repo__text { font-size: 15px; line-height: 1.5; color: var(--ct-muted); }
   @media (max-width: 991.98px) {
+    .ctp-codes { padding-left: 24px; padding-right: 24px; }
+    .ctp-repos { grid-template-columns: 1fr; }
+    .ctp-codes__org { margin-left: 0; }
     .ctp-main { grid-template-columns: 1fr; }
     .ctp-head, .ctp-details, .ctp-why { padding-left: 24px; padding-right: 24px; }
     .ctp-photo { min-height: 320px; }
