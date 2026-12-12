@@ -1,7 +1,7 @@
 ---
 title: "Computational Modeling of Molecular Mechanics for the Experimentally Inclined"
 authors:
-  - Andrew T. Kleinschmidt
+  - Andrew Kleinschmidt
   - Alexander X. Chen
   - Tod Pascal
   - Darren J. Lipomi
