@@ -1,0 +1,188 @@
+{{/* Custom block: splash (home page). Split hero, Lab Life slideshow, affiliations, Recent results rail.
+     content.eyebrow, content.title_lead, content.title_accent, content.text (markdown)
+     content.actions: [{text, url, style: primary|outline}]
+     content.affiliations: [{name, url, logo (file in assets/media; shown on UC San Diego navy, so white or colour logos)}]
+     content.slides: fallback slides [{image (file in assets/media), title, text, date: YYYY-MM-DD}], used only when
+       there is no Lab Life page (content/lab-life with a photo_timeline block); otherwise its newest events are shown.
+     content.slide_count (default 5), content.lab_life_url (default /lab-life/), content.publications_url
+     content.results_count (default 8). Each card is tagged with the paper's first `research_areas` entry; untagged
+       papers fall back to content.areas: [{label, keywords: [...]}] matched against the title.
+     Lab members are the authors matching an author profile's title or a name in its `authors:` list. */}}
+{{ $block := .wcBlock }}
+{{ $c := $block.content }}
+
+{{/* Slides: newest Lab Life events when that page exists, else the block's own. */}}
+{{ $slides := slice }}
+{{ $n := $c.slide_count | default 5 }}
+{{ with site.GetPage "/lab-life" }}
+  {{ $ll := . }}
+  {{ range $ll.Params.sections }}
+    {{ if eq .block "photo_timeline" }}
+      {{ range first $n .content.events }}
+        {{ $ev := . }}
+        {{ $p := index $ev.photos 0 }}
+        {{ with $ll.Resources.GetMatch $p.file }}
+          {{ $img := .Resize "1400x webp q80" }}
+          {{ $slides = $slides | append (dict "src" $img.RelPermalink "alt" ($p.alt | default $ev.title) "title" $ev.title "text" $ev.text "date" $ev.date) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if not $slides }}
+  {{ range $c.slides }}
+    {{ $s := . }}
+    {{ with resources.Get (printf "media/%s" $s.image) }}
+      {{ $img := .Resize "1400x webp q80" }}
+      {{ $slides = $slides | append (dict "src" $img.RelPermalink "alt" ($s.alt | default $s.title) "title" $s.title "text" $s.text "date" ($s.date | default "")) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Lab members: name -> profile URL. */}}
+{{ $members := dict }}
+{{ range where site.Pages "Kind" "term" }}
+  {{ if and .File (eq .Data.Plural "authors") }}
+    {{ $url := .RelPermalink }}
+    {{ range (slice .Title | append (.Params.authors | default slice)) }}
+      {{ $members = merge $members (dict (string .) $url) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $pubs := first ($c.results_count | default 8) (where site.RegularPages "Section" "publication").ByDate.Reverse }}
+{{ $lab_life := $c.lab_life_url | default "/lab-life/" }}
+
+<div class="col-12 splash">
+  <div class="splash-hero">
+    <div class="splash-hero__copy">
+      {{ with $c.eyebrow }}<div class="splash-eyebrow">{{ . }}</div>{{ end }}
+      <h1 class="splash-title">{{ $c.title_lead }}<br><span>{{ $c.title_accent }}</span></h1>
+      <div class="splash-lede">{{ $c.text | markdownify }}</div>
+      <div class="splash-actions">
+        {{ range $c.actions }}
+          <a class="btn {{ if eq .style "outline" }}btn-outline-primary{{ else }}btn-primary{{ end }} btn-lg" href="{{ .url | relLangURL }}">{{ .text }}</a>
+        {{ end }}
+      </div>
+      {{ with $c.affiliations }}
+      <div class="splash-affil">
+        <p class="splash-affil__label">Affiliated with</p>
+        <div class="splash-affil__grid">
+          {{ range . }}
+          {{ $src := "" }}
+          {{ with .logo }}{{ with resources.Get (printf "media/%s" .) }}
+            {{ if eq .MediaType.SubType "svg" }}{{ $src = .RelPermalink }}{{ else }}{{ $src = (.Resize "x96 png").RelPermalink }}{{ end }}
+          {{ end }}{{ end }}
+          <a class="splash-affil__item" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}">
+            {{ if $src }}<img src="{{ $src }}" alt="{{ .name }}" loading="lazy">{{ else }}<span class="splash-affil__name">{{ .name }}</span>{{ end }}
+          </a>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+
+    <div class="splash-show" aria-roledescription="carousel" aria-label="Lab Life">
+      {{ range $i, $s := $slides }}
+      <figure class="splash-slide{{ if eq $i 0 }} is-on{{ end }}" data-title="{{ $s.title }}"{{ if ne $i 0 }} aria-hidden="true"{{ end }}>
+        <img src="{{ $s.src }}" alt="{{ $s.alt }}" {{ if ne $i 0 }}loading="lazy"{{ end }}>
+        <figcaption class="splash-show__cap">
+          {{ with $s.date }}<div class="splash-show__date">{{ (time .).Format "Jan 2006" | upper }}</div>{{ end }}
+          <h2 class="splash-show__title">{{ $s.title }}</h2>
+          <p class="splash-show__text">{{ $s.text }}</p>
+        </figcaption>
+      </figure>
+      {{ end }}
+      <div class="splash-show__shade"></div>
+      <div class="splash-show__bar">
+        <div class="splash-dots">
+          {{ range $i, $s := $slides }}<button type="button" class="splash-dot{{ if eq $i 0 }} is-on{{ end }}" aria-label="{{ $s.title }}"{{ if eq $i 0 }} aria-current="true"{{ end }}></button>{{ end }}
+        </div>
+        <span class="splash-count">01 / {{ printf "%02d" (len $slides) }}</span>
+        <button type="button" class="splash-pause" aria-pressed="false">Pause</button>
+        <a class="splash-show__more" href="{{ $lab_life | relLangURL }}">Lab Life →</a>
+      </div>
+    </div>
+  </div>
+
+  {{ with $pubs }}
+  <section class="splash-rail" aria-labelledby="splash-rail-title">
+    <div class="splash-rail__head">
+      <div>
+        <h2 class="splash-rail__title" id="splash-rail-title">Recent results</h2>
+        <p class="splash-rail__sub">The newest papers from the lab. Lab members in bold.</p>
+      </div>
+      <div class="splash-rail__nav">
+        <a class="splash-rail__all" href="{{ $c.publications_url | default "/publication/" | relLangURL }}">All publications →</a>
+        <button type="button" class="splash-arrow" data-dir="-1" aria-label="Previous">←</button>
+        <button type="button" class="splash-arrow" data-dir="1" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="splash-rail__view">
+      <div class="splash-rail__track">
+        {{ range . }}
+          {{ $title := lower .Title }}
+          {{ $tag := "Publication" }}
+          {{ with .Params.research_areas }}{{ $tag = index . 0 }}{{ end }}
+          {{ range $c.areas }}
+            {{ $a := . }}
+            {{ if eq $tag "Publication" }}
+              {{ range $a.keywords }}{{ if in $title (lower .) }}{{ $tag = $a.label }}{{ end }}{{ end }}
+            {{ end }}
+          {{ end }}
+          {{ $who := slice }}
+          {{ range .Params.authors }}{{ if index $members . }}{{ $who = $who | append . }}{{ end }}{{ end }}
+          {{ $venue := .Params.publication | default "" | markdownify | plainify | htmlUnescape }}
+          <a class="splash-card" href="{{ .RelPermalink }}">
+            <div class="splash-card__tag">{{ $tag }}</div>
+            <h3 class="splash-card__title">{{ .Title }}</h3>
+            {{ with $who }}<div class="splash-card__who">with {{ range $i, $m := . }}{{ if $i }}, {{ end }}<b>{{ $m }}</b>{{ end }}</div>{{ end }}
+            <div class="splash-card__venue">{{ with $venue }}{{ . }}, {{ end }}{{ .Date.Year }}</div>
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Slideshow
+  var slides = root.querySelectorAll('.splash-slide'), dots = root.querySelectorAll('.splash-dot');
+  var count = root.querySelector('.splash-count'), pause = root.querySelector('.splash-pause');
+  var i = 0, paused = reduced, timer = null, pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function show(k) {
+    slides[i].classList.remove('is-on'); slides[i].setAttribute('aria-hidden', 'true');
+    dots[i].classList.remove('is-on'); dots[i].removeAttribute('aria-current');
+    i = (k + slides.length) % slides.length;
+    slides[i].classList.add('is-on'); slides[i].removeAttribute('aria-hidden');
+    dots[i].classList.add('is-on'); dots[i].setAttribute('aria-current', 'true');
+    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    schedule();
+  }
+  function schedule() { clearTimeout(timer); if (!paused && slides.length > 1) timer = setTimeout(function () { show(i + 1); }, 5500); }
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); }); });
+  function setPaused(p) { paused = p; pause.textContent = p ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', p); schedule(); }
+  if (pause) { pause.addEventListener('click', function () { setPaused(!paused); }); setPaused(paused); }
+  if (slides.length < 2 && pause) { pause.hidden = true; }
+  // Recent results rail
+  var view = root.querySelector('.splash-rail__view'), track = root.querySelector('.splash-rail__track');
+  if (!track) return;
+  var cards = track.children, at = 0, arrows = root.querySelectorAll('.splash-arrow');
+  function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0; }
+  function per() { var s = step(); return s ? Math.max(1, Math.floor((view.clientWidth + 20) / s)) : 1; }
+  function move(k) {
+    var max = Math.max(0, cards.length - per());
+    at = Math.max(0, Math.min(max, k));
+    track.style.transform = 'translateX(' + (-step() * at) + 'px)';
+    arrows[0].disabled = at === 0; arrows[1].disabled = at === max;
+    for (var j = 0; j < cards.length; j++) cards[j].tabIndex = (j >= at && j < at + per()) ? 0 : -1;
+  }
+  arrows.forEach(function (b) { b.addEventListener('click', function () { move(at + (+b.dataset.dir)); }); });
+  window.addEventListener('resize', function () { move(at); });
+  move(0);
+})();
+</script>
