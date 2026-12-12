@@ -7,9 +7,6 @@ main:
   - name: Lab Life
     url: lab-life
     weight: 10
-  - name: Announcements
-    url: announcements
-    weight: 20
   - name: People
     url: people
     weight: 30
