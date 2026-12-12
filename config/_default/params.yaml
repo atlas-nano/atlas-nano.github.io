@@ -32,6 +32,8 @@ marketing:
 # Site header
 
 header:
+  # Keep the navbar pinned while scrolling on every page ("disappear" hides it on scroll-down).
+  on_scroll: sticky
   navbar:
     enable: true
     align: r
