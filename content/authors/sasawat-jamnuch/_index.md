@@ -40,7 +40,7 @@ education:
 social:
   - icon: envelope
     icon_pack: fas
-    link: 'mailto:sasawat.jamnuch@nist.gov'
+    link: 'mailto:sjamnuch@ucsd.edu'
   - icon: book
     icon_pack: fas
     link: /author/sasawat-jamnuch/#publications
@@ -49,7 +49,7 @@ social:
 #   icon_pack: ai
 #   link: files/cv.pdf
 
-email: 'sasawat.jamnuch@nist.gov'
+email: 'sjamnuch@ucsd.edu'
 
 user_groups:
   - Postdocs
