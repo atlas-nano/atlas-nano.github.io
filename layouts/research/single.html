@@ -1,0 +1,86 @@
+{{- define "main" -}}
+
+{{/* Research page (content/research/index.md, `type: research`).
+     Current areas (numbered, jump buttons use each area's `short` name): large number, title, text, a figure (an image in the page folder, on a white card in both
+     themes) and the four newest related papers: publications whose title contains any of the area's `keywords`.
+     Areas without `figure` show text and papers side by side. Areas with `earlier: true` go to an "Earlier work"
+     section at the end, unnumbered, with all their papers. Papers are numbered like the Publications page:
+     by date over all publications, newest = highest. */}}
+
+{{ $pubs := (where site.RegularPages "Section" "publication").ByDate.Reverse }}
+{{ $total := len $pubs }}
+{{ $s := newScratch }}
+{{ $s.Set "num" dict }}
+{{ range $i, $p := $pubs }}{{ $s.SetInMap "num" $p.RelPermalink (sub $total $i) }}{{ end }}
+
+{{ $current := slice }}{{ $earlier := slice }}
+{{ range .Params.areas }}{{ if .earlier }}{{ $earlier = $earlier | append . }}{{ else }}{{ $current = $current | append . }}{{ end }}{{ end }}
+
+<div class="universal-wrapper research-page pt-4">
+  <div class="rp-intro">
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.intro }}<p class="rp-lede">{{ . | markdownify }}</p>{{ end }}
+      <nav class="rp-jump" aria-label="Research areas">
+        {{ range $i, $a := $current }}
+          <a class="btn btn-outline-primary btn-sm mb-1" href="#{{ $a.id }}">{{ add $i 1 }}&nbsp; {{ $a.short | default $a.title }}</a>
+        {{ end }}
+      </nav>
+    </div>
+    {{ with .Resources.GetMatch "approach-cycle.png" }}
+      <div class="rp-card rp-cycle"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
+        alt="Cycle linking electronic structure, structure and thermodynamics"></div>
+    {{ end }}
+  </div>
+
+  {{ range $i, $a := $current }}
+    {{ partial "research-area.html" (dict "page" $ "area" $a "number" (add $i 1) "flip" (not (modBool $i 2)) "pubs" $pubs "num" ($s.Get "num") "limit" 4) }}
+  {{ end }}
+
+  {{ with $earlier }}
+    <div class="rp-earlier">
+      <h2 class="rp-earlier-title">Earlier work</h2>
+      {{ range $a := . }}
+        {{ partial "research-area.html" (dict "page" $ "area" $a "pubs" $pubs "num" ($s.Get "num") "limit" 0 "compact" true) }}
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+
+<style>
+  .research-page { max-width: 1100px; }
+  .rp-intro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 3rem; align-items: center; margin-bottom: 3rem; }
+  .rp-lede { font-size: 1.125rem; line-height: 1.6; }
+  .rp-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .rp-card { background: #fff; border: 1px solid #dee2e6; padding: .5rem; }
+  .rp-card img { display: block; width: 100%; height: auto; }
+  .rp-area { padding: 3rem 0; border-top: 1px solid #dee2e6; scroll-margin-top: 80px; }
+  .rp-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .rp-head h2 { margin: 0; }
+  .rp-num { font-size: 4rem; line-height: 1; font-weight: 500; color: #1565c0; font-variant-numeric: tabular-nums; }
+  .rp-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; }
+  .rp-flip .rp-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .rp-flip .rp-text { order: 2; }
+  .rp-nofig .rp-papers h3 { margin-top: 0; }
+  .rp-papers h3 { font-size: .8rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #6c757d; margin: 1.5rem 0 .5rem; }
+  .rp-papers ol { padding-left: 2.6em; font-size: .9rem; line-height: 1.45; }
+  .rp-papers li { margin-bottom: .5rem; }
+  .rp-papers li::marker { color: #6c757d; font-variant-numeric: tabular-nums; }
+  .rp-meta { display: block; color: #6c757d; font-style: italic; }
+  .rp-more { font-size: .9rem; font-weight: 500; }
+  .rp-fig { margin: 0; }
+  .rp-fig figcaption { margin-top: .5rem; font-size: .9rem; color: #6c757d; }
+  .rp-earlier { margin-top: 3rem; padding-top: 1.5rem; border-top: 3px solid #dee2e6; }
+  .rp-earlier-title { font-size: .9rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: #6c757d; margin: 0; }
+  .rp-compact { padding: 2rem 0; }
+  .rp-compact .rp-head h2 { font-size: 1.5rem; }
+  .dark .rp-area, .dark .rp-card, .dark .rp-earlier { border-color: #495057; }
+  .dark .rp-num { color: #bbdefb; }
+  .dark .rp-papers h3, .dark .rp-meta, .dark .rp-papers li::marker, .dark .rp-fig figcaption, .dark .rp-earlier-title { color: #adb5bd; }
+  @media (max-width: 800px) {
+    .rp-intro, .rp-grid, .rp-flip .rp-grid { grid-template-columns: 1fr; }
+    .rp-flip .rp-text { order: 0; }
+  }
+</style>
+
+{{- end -}}

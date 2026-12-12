@@ -7,9 +7,9 @@ main:
   - name: Tour
     url: tour
     weight: 10
-  - name: Announcements
-    url: announcements
-    weight: 20
+  - name: Research
+    url: research
+    weight: 15
   - name: People
     url: people
     weight: 30
