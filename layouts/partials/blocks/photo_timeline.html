@@ -1,0 +1,70 @@
+{{/* Custom block: photo_timeline (used on content/tour/index.md).
+     content.events: [{date: YYYY-MM-DD, title, text, photos: [{file, alt}]}], newest first; photos are files in the page folder.
+     content.milestones: [{date: YYYY-MM, text}].
+     Section title/subtitle are drawn by the theme from content.title / content.subtitle. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+<div class="col-12">
+  <div class="pt-grid">
+    <div class="pt-events">
+      {{ range $block.content.events }}
+        {{ $d := time .date }}
+        <article class="pt-event">
+          <div class="pt-meta">
+            <time datetime="{{ .date }}">{{ $d.Format "Jan 2006" }}</time>
+            <h3>{{ .title | markdownify }}</h3>
+            {{ with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+          </div>
+          {{ with .photos }}
+          <div class="pt-photos{{ if gt (len .) 1 }} pt-pair{{ end }}">
+            {{ range . }}
+              {{ $alt := .alt | default "" }}
+              {{ with $page.Resources.GetMatch .file }}
+                {{ $img := . }}{{ if gt .Width 1200 }}{{ $img = .Resize "1200x" }}{{ end }}
+                <a href="{{ .RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy"></a>
+              {{ end }}
+            {{ end }}
+          </div>
+          {{ end }}
+        </article>
+      {{ end }}
+    </div>
+    {{ with $block.content.milestones }}
+    <aside class="pt-milestones">
+      <h3>Milestones</h3>
+      <ul>
+        {{ range . }}
+          {{ $d := time (printf "%s-01" .date) }}
+          <li><time datetime="{{ .date }}">{{ $d.Format "Jan 2006" }}</time>{{ .text | markdownify }}</li>
+        {{ end }}
+      </ul>
+    </aside>
+    {{ end }}
+  </div>
+</div>
+
+<style>
+  .pt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 3rem; align-items: start; text-align: left; }
+  .pt-event { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid #dee2e6; }
+  .pt-meta time, .pt-milestones time { display: block; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; color: #6c757d; }
+  .pt-meta h3 { font-size: 1.25rem; margin: .25rem 0 0; }
+  .pt-meta p { font-size: .9rem; color: #6c757d; margin: .5rem 0 0; }
+  .pt-photos img { display: block; width: 100%; height: 360px; object-fit: cover; border-radius: 4px; }
+  .pt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .pt-pair img { height: 280px; }
+  .pt-milestones { position: sticky; top: 90px; padding: 1rem 1.25rem; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; }
+  .pt-milestones h3 { font-size: 1.25rem; margin: 0 0 .5rem; }
+  .pt-milestones ul { list-style: none; margin: 0; padding: 0; }
+  .pt-milestones li { padding: .5rem 0; border-top: 1px solid #dee2e6; font-size: .9rem; line-height: 1.4; }
+  .pt-milestones li:first-child { border-top: 0; }
+  .pt-milestones li p { margin: 0; }
+  .dark .pt-event, .dark .pt-milestones, .dark .pt-milestones li { border-color: #495057; }
+  .dark .pt-milestones { background: #282a36; }
+  .dark .pt-meta time, .dark .pt-meta p, .dark .pt-milestones time { color: #adb5bd; }
+  @media (max-width: 800px) {
+    .pt-grid, .pt-event { grid-template-columns: 1fr; gap: 1rem; }
+    .pt-milestones { position: static; }
+    .pt-photos img { height: 260px; }
+  }
+</style>

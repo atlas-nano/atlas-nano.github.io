@@ -8,6 +8,16 @@ sections:
   - block: slider
     content:
       slides:
+      - title: 👋 Welcome to the ATLAS lab
+        content: End-of-year lab social on San Diego Bay, August 2025
+        align: center
+        background:
+          image:
+            filename: 2025-08-bay-group-photo.jpg
+            filters:
+              brightness: 0.7
+          position: center
+          color: '#333'
       - title: 👋 Welcome to the group
         content: We like to eat!
         align: center
@@ -61,4 +71,87 @@ sections:
       loop: false
       # Duration of transition between slides (in ms)
       interval: 2000
+  - block: photo_timeline
+    # Group gatherings (photos in this folder) and milestones. Newest first.
+    content:
+      title: Life in the lab
+      subtitle: Dinners, beach volleyball, white elephants, and the occasional server.
+      events:
+        - date: 2026-12-09
+          title: "Year-end celebration"
+          text: "Dinner together and a white-elephant gift exchange to close out 2026."
+          photos:
+            - file: 2026-12-year-end-dinner.jpg
+              alt: "The group around a long dinner table"
+            - file: 2026-12-white-elephant.jpg
+              alt: "Gift exchange in a circle outdoors at night"
+        - date: 2026-11-18
+          title: "Thanksgiving social"
+          text: "Thanksgiving dinner with the lab."
+          photos:
+            - file: 2026-11-thanksgiving.jpg
+              alt: "The group at a round dinner table"
+        - date: 2026-04-22
+          title: "Group-meeting treats"
+          text: "Homemade Brazilian cheese bread for group meeting."
+          photos:
+            - file: 2026-04-cheese-bread.jpg
+              alt: "A tray of cheese bread rolls"
+        - date: 2026-03-14
+          title: "Beach volleyball"
+          text: "Beach volleyball at Mission Bay, then lunch."
+          photos:
+            - file: 2026-03-beach-volleyball.jpg
+              alt: "Lab members on the beach at Mission Bay"
+            - file: 2026-03-lunch.jpg
+              alt: "The group at lunch after volleyball"
+        - date: 2026-01-16
+          title: "Holiday party"
+          text: "Holiday party and white-elephant gift exchange."
+          photos:
+            - file: 2026-01-holiday-party.jpg
+              alt: "Lab members at the holiday party"
+        - date: 2025-12-05
+          title: "A new server"
+          text: "Racking the group's new compute server."
+          photos:
+            - file: 2025-12-new-server.jpg
+              alt: "A lab member beside the newly racked server"
+        - date: 2025-11-21
+          title: "Summer research at NSBP"
+          text: "Summer researcher Breanna Robinson presenting her work on the dynamic catalytic behavior of ferroelectric HZO at the NSBP conference."
+          photos:
+            - file: 2025-11-nsbp-talk.jpg
+              alt: "Presenting a research talk at the NSBP conference"
+        - date: 2025-09-22
+          title: "A taste of Catalonia"
+          text: "Chocolate-covered almonds brought back from Catalonia for the office."
+          photos:
+            - file: 2025-09-catalonia-sweets.jpg
+              alt: "A box of chocolate-covered almonds"
+        - date: 2025-08-11
+          title: "End-of-year lab social"
+          text: "Dinner on San Diego Bay to close out the academic year."
+          photos:
+            - file: 2025-08-bay-group-photo.jpg
+              alt: "The group on the waterfront at night"
+            - file: 2025-08-lab-dinner.jpg
+              alt: "The group at dinner"
+      milestones:
+        - date: 2026-11
+          text: "Nicholas Solan passes his Senate exam"
+        - date: 2026-06
+          text: "Evan Johnson receives the Chancellor's Dissertation Medal"
+        - date: 2026-06
+          text: "Sergio Correal advances to candidacy"
+        - date: 2026-06
+          text: "Ricardo Silva-Buarque passes his Senate exam"
+        - date: 2026-05
+          text: "Robert Ramji and Alexandria Do defend their PhDs"
+        - date: 2026-05
+          text: "Xiaoxu Ruan passes her Senate exam"
+        - date: 2025-08
+          text: "Maura Appleberry passes her Senate exam"
+    design:
+      columns: '1'
 ---
