@@ -24,5 +24,5 @@ organizations:
 bio: ''
 
 user_groups:
-  - Alumni
+  - "Alumni: High Schoolers"
 ---

@@ -25,5 +25,5 @@ organizations:
 bio: ''
 
 user_groups:
-  - Alumni
+  - "Alumni: Grad Students"
 ---

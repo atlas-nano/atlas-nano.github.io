@@ -29,5 +29,5 @@ social:
     link: https://cprganesh.com/
 
 user_groups:
-  - Alumni
+  - "Alumni: Grad Students"
 ---

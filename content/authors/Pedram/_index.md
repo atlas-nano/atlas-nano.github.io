@@ -55,6 +55,6 @@ social:
 #email: ''
 
 user_groups:
-  - Alumni
+  - "Alumni: Grad Students"
 ---
 Pedram Abbasi is a Senior Materials Scientist at ASML, where he designs and leads nano-scale material characterizations under extreme conditions to enhance ASML's EUV technology. A former PhD researcher recognized with the APS Margaret Burbidge Award, Pedram spearheaded the computational and experimental investigations of thin-film ferroelectric perovskites for hydrogen generation, contributing to major publications. At ASML, he collaborates with cross-functional teams and manages global supplier relationships to drive R&D and optimize the supply chain.

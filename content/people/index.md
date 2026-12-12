@@ -17,7 +17,10 @@ sections:
           - Undergrad Students
           - Administration
           - Visitors
-          - Alumni
+          - "Alumni: Grad Students"
+          - "Alumni: Undergrads"
+          - "Alumni: Visitors"
+          - "Alumni: High Schoolers"
       sort_by: Params.last_name
       sort_ascending: true
     design:
