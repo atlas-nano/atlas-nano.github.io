@@ -33,7 +33,7 @@
 .splash-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 700px; border-bottom: 1px solid var(--sp-hairline); background: var(--sp-ground); }
 .splash-hero__copy { padding: 72px 56px 48px; display: flex; flex-direction: column; }
 .splash-eyebrow { font-family: var(--font-family-monospace); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--sp-muted); margin-bottom: 26px; }
-.splash-title { margin: 0 0 26px; font-size: clamp(56px, 7vw, 92px); line-height: .9; font-weight: 700; letter-spacing: -.045em; color: var(--sp-ink); }
+.splash-title { margin: 0 0 26px; font-size: clamp(44px, 5.2vw, 84px); line-height: .92; font-weight: 700; letter-spacing: -.045em; color: var(--sp-ink); }
 .splash-title span { color: var(--sp-brand); }
 .splash-lede { font-size: 20px; line-height: 1.55; color: var(--sp-muted); max-width: 40ch; margin-bottom: 32px; }
 .splash-lede p { margin: 0; }

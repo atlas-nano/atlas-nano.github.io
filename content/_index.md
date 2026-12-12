@@ -8,8 +8,8 @@ sections:
   - block: splash
     content:
       eyebrow: Molecular simulation · UC San Diego
-      title_lead: Matter,
-      title_accent: computed.
+      title_lead: Matter, shaken.
+      title_accent: Not stirred.
       text: |
         The **ATLAS Materials Physics Lab** has been a center of excellence for molecular simulations research, teaching, and practice since its founding in 2018.
       actions:
