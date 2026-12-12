@@ -166,7 +166,7 @@ def entry(msg, doi, alias):
                   '10.2139': 'SSRN'}.get(doi.split('/')[0])
         journal = (journal or server or clean_text((msg.get('institution') or [{}])[0].get('name', ''))) + ' (preprint)' \
             if (journal or server) else 'Preprint'
-    abstract = clean_text(msg.get('abstract'))
+    abstract = re.sub(r'^abstract\b[\s:.]*', '', clean_text(msg.get('abstract')), flags=re.I)   # Crossref often prefixes 'Abstract'
     lines = ['---', 'title: ' + yq(title), 'authors:'] + ['- ' + a for a in authors]
     if y:
         lines.append('date: "%04d-%02d-%02dT00:00:00Z"' % (y, m or 1, d or 1))
@@ -210,7 +210,7 @@ def main():
     alias = load_profiles()
     dois, titles, files = existing_entries()
     works, nodoi = orcid_works(a.orcid)
-    added, skipped, seen_names = [], [], []
+    added, skipped, seen_names, preprints = [], [], [], []
     for w in works:
         if w['doi'] in dois:
             continue
@@ -218,26 +218,39 @@ def main():
         if not msg:
             skipped.append((w, 'not found on Crossref'))
             continue
-        text, title, year, authors = entry(msg, w['doi'], alias)
+        doi = w['doi']
+        # A preprint that has since been published: import the journal version instead.
+        pub = next((r['id'].lower() for r in (msg.get('relation') or {}).get('is-preprint-of', [])
+                    if r.get('id-type') == 'doi'), None)
+        if msg.get('type') == 'posted-content' and pub:
+            if pub in dois:
+                continue                                   # published version already on the site
+            pmsg = crossref(pub)
+            if pmsg:
+                msg, doi = pmsg, pub
+                preprints.append((w, pub))
+        text, title, year, authors = entry(msg, doi, alias)
         if seen_title(title, titles):
             skipped.append((w, 'title already on the site under another DOI'))
             continue
-        slug = slug_for(w['doi'])
+        slug = slug_for(doi)
         while os.path.exists(os.path.join(PUB, slug)):
             slug += '-1'
         if not a.dry_run:
             os.makedirs(os.path.join(PUB, slug))
             open(os.path.join(PUB, slug, 'index.md'), 'w', encoding='utf-8').write(text)
-        dois.add(w['doi']); titles.add(norm(title))
+        dois.add(doi); dois.add(w['doi']); titles.add(norm(title))
         seen_names += authors
         members = sorted({x for x in authors if norm(x) in alias})
-        added.append((year, title, w['doi'], slug, members))
+        added.append((year, title, doi, slug, members))
         time.sleep(0.2)   # be polite to Crossref
     renamed = normalize_existing(files, alias, a.dry_run) if a.normalize_authors else []
     out = ['## ORCID sync %s%s' % (a.orcid, ' (dry run)' if a.dry_run else ''),
            '%d works on ORCID with a DOI, %d already on the site, %d added.' % (len(works), len(works) - len(added) - len(skipped), len(added)), '']
     for y, t, d, s, mem in sorted(added, key=lambda x: -(x[0] or 0)):
         out.append('- %s — %s (doi:%s) → `content/publication/%s/`; lab authors: %s' % (y, t, d, s, ', '.join(mem) or 'none matched'))
+    if preprints:
+        out += ['', '### Preprints imported as their published version'] + ['- %s → doi:%s' % (w['doi'], p) for w, p in preprints]
     if skipped:
         out += ['', '### Skipped'] + ['- %s — %s: %s' % (w['year'], w['title'] or w['doi'], why) for w, why in skipped]
     if nodoi:
