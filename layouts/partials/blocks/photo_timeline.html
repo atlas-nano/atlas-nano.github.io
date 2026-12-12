@@ -1,0 +1,187 @@
+{{/* Custom block: photo_timeline (used on content/lab-life/index.md).
+     content.events: [{date: YYYY-MM-DD, title, text, photos: [{file, alt}]}], newest first. Photos are files in the
+       page folder; the first is the cover. When an event has more than one photo, the cover opens a viewer of all of them.
+     content.milestones: [{date: YYYY-MM, text}], newest first. A bar beside the list slides to the milestone closest
+       in time to the event currently in view.
+     Section title/subtitle are drawn by the theme from content.title / content.subtitle. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+<div class="col-12">
+  <div class="pt-grid">
+    <div class="pt-events">
+      {{ range $ei, $e := $block.content.events }}
+        {{ $d := time $e.date }}
+        {{ $n := len $e.photos }}
+        <article class="pt-event" id="ev-{{ $e.date }}" data-date="{{ $d.Format "2006-01" }}">
+          <div class="pt-meta">
+            <time datetime="{{ $e.date }}">{{ $d.Format "Jan 2006" }}</time>
+            <h3>{{ $e.title | markdownify }}</h3>
+            {{ with $e.text }}<p>{{ . | markdownify }}</p>{{ end }}
+          </div>
+          {{ with $e.photos }}
+            {{/* Full-size URLs for the viewer, in order. */}}
+            {{ $full := slice }}
+            {{ range . }}
+              {{ $alt := .alt | default "" }}
+              {{ with $page.Resources.GetMatch .file }}
+                {{ $big := . }}{{ if gt .Width 1600 }}{{ $big = .Resize "1600x" }}{{ end }}
+                {{ $full = $full | append (dict "src" $big.RelPermalink "alt" $alt) }}
+              {{ end }}
+            {{ end }}
+            {{ $c := index . 0 }}
+            {{ with $page.Resources.GetMatch $c.file }}
+              {{ $img := . }}{{ if gt .Width 1200 }}{{ $img = .Resize "1200x" }}{{ end }}
+              <div class="pt-photos">
+                {{ if gt $n 1 }}
+                  <button type="button" class="pt-cover" data-photos="{{ $full | jsonify }}" data-title="{{ $e.title | plainify }}"
+                          aria-label="Open all {{ $n }} photos of {{ $e.title | plainify }}">
+                    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $c.alt }}" loading="lazy">
+                    <span class="pt-badge" aria-hidden="true">+{{ sub $n 1 }} photos</span>
+                  </button>
+                {{ else }}
+                  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $c.alt }}" loading="lazy">
+                {{ end }}
+              </div>
+            {{ end }}
+          {{ end }}
+        </article>
+      {{ end }}
+    </div>
+    {{ with $block.content.milestones }}
+    <aside class="pt-side">
+      <div class="pt-milestones">
+        <h3>News/Events</h3>
+        <div class="pt-track-wrap">
+          <div class="pt-track" aria-hidden="true"><div class="pt-bar"></div></div>
+          <ul>
+            {{ range . }}
+              {{ $d := time (printf "%s-01" .date) }}
+              <li data-date="{{ .date }}"><time datetime="{{ .date }}">{{ $d.Format "Jan 2006" }}</time>{{ .text | markdownify }}</li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+    </aside>
+    {{ end }}
+  </div>
+</div>
+
+<div class="pt-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="pt-lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="pt-lb-nav pt-lb-prev" aria-label="Previous photo">&lsaquo;</button>
+  <figure><img alt=""><figcaption><span class="pt-lb-title"></span><span class="pt-lb-count"></span></figcaption></figure>
+  <button type="button" class="pt-lb-nav pt-lb-next" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+<style>
+  .pt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 3rem; align-items: start; text-align: left; }
+  .pt-event { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid #dee2e6; }
+  .pt-meta time, .pt-milestones time { display: block; font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; color: #6c757d; }
+  .pt-meta h3 { font-size: 1.25rem; margin: .25rem 0 0; }
+  .pt-meta p { font-size: .9rem; color: #6c757d; margin: .5rem 0 0; }
+  .pt-photos img { display: block; width: 100%; height: 380px; object-fit: cover; border-radius: 4px; }
+  .pt-cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 4px; }
+  .pt-cover:focus-visible { outline: 2px solid #1565c0; outline-offset: 3px; }
+  .pt-cover img { transition: filter .2s; }
+  .pt-cover:hover img { filter: brightness(.92); }
+  .pt-badge { position: absolute; right: .5rem; bottom: .5rem; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.7); color: #fff; font-size: .8rem; font-weight: 500; }
+
+  .pt-side { position: sticky; top: 90px; }
+  .pt-milestones { padding: 1rem 1.25rem; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; }
+  .pt-milestones h3 { font-size: 1.25rem; margin: 0 0 .5rem; }
+  .pt-track-wrap { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: 1rem; }
+  .pt-track { position: relative; background: #dee2e6; border-radius: 999px; }
+  .pt-bar { position: absolute; left: 0; top: 0; width: 4px; height: 0; background: #1565c0; border-radius: 999px; opacity: 0;
+            transition: transform .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .pt-milestones ul { list-style: none; margin: 0; padding: 0; }
+  .pt-milestones li { padding: .5rem 0; border-top: 1px solid #dee2e6; font-size: .9rem; line-height: 1.4; transition: color .3s; }
+  .pt-milestones li:first-child { border-top: 0; }
+  .pt-milestones li p { margin: 0; }
+  .pt-milestones li.is-active { color: #1565c0; font-weight: 500; }
+  .pt-milestones li.is-active time { color: #1565c0; }
+
+  .pt-lightbox { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(10,12,16,.92); }
+  .pt-lightbox[hidden] { display: none; }
+  .pt-lightbox figure { margin: 0; max-width: calc(100vw - 160px); display: flex; flex-direction: column; align-items: center; }
+  .pt-lightbox img { max-width: 100%; max-height: calc(100vh - 130px); object-fit: contain; border-radius: 4px; }
+  .pt-lightbox figcaption { margin-top: .5rem; display: flex; gap: 1rem; color: #e9ecef; font-size: .9rem; }
+  .pt-lb-count { font-family: SFMono-Regular, Menlo, Consolas, monospace; color: #adb5bd; }
+  .pt-lb-close, .pt-lb-nav { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; width: 48px; height: 48px; border-radius: 999px;
+                             font-size: 2rem; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .pt-lb-close:hover, .pt-lb-nav:hover { background: rgba(255,255,255,.25); }
+  .pt-lb-close:focus-visible, .pt-lb-nav:focus-visible { outline: 2px solid #bbdefb; outline-offset: 2px; }
+  .pt-lb-close { top: 1rem; right: 1rem; }
+  .pt-lb-nav { top: 50%; transform: translateY(-50%); }
+  .pt-lb-prev { left: 1rem; } .pt-lb-next { right: 1rem; }
+
+  .dark .pt-event, .dark .pt-milestones, .dark .pt-milestones li { border-color: #495057; }
+  .dark .pt-milestones { background: #282a36; }
+  .dark .pt-track { background: #495057; }
+  .dark .pt-bar { background: #bbdefb; }
+  .dark .pt-milestones li.is-active, .dark .pt-milestones li.is-active time { color: #bbdefb; }
+  .dark .pt-meta time, .dark .pt-meta p, .dark .pt-milestones time { color: #adb5bd; }
+  @media (prefers-reduced-motion: reduce) { .pt-bar { transition: none; } }
+  @media (max-width: 800px) {
+    .pt-grid, .pt-event { grid-template-columns: 1fr; gap: 1rem; }
+    .pt-side { position: static; }
+    .pt-photos img { height: 260px; }
+  }
+</style>
+
+<script>
+(function () {
+  /* Milestone bar: follows the event nearest the top of the window. */
+  var events = Array.prototype.slice.call(document.querySelectorAll('.pt-event'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.pt-milestones li'));
+  var bar = document.querySelector('.pt-bar');
+  var months = function (d) { var p = d.split('-'); return (+p[0]) * 12 + (+p[1]); };
+  var current = -1;
+  function nearest(d) {
+    var best = 0, m = months(d);
+    items.forEach(function (li, k) { if (Math.abs(months(li.dataset.date) - m) < Math.abs(months(items[best].dataset.date) - m)) best = k; });
+    return best;
+  }
+  function update() {
+    if (!events.length || !items.length) return;
+    var line = window.innerHeight * 0.4, cur = events[0];
+    events.forEach(function (e) { if (e.getBoundingClientRect().top <= line) cur = e; });
+    var k = nearest(cur.dataset.date);
+    if (k === current) return;
+    current = k;
+    items.forEach(function (li, j) { li.classList.toggle('is-active', j === k); if (j === k) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); });
+    var li = items[k];
+    bar.style.transform = 'translateY(' + li.offsetTop + 'px)'; bar.style.height = li.offsetHeight + 'px'; bar.style.opacity = 1;
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', function () { current = -1; update(); });
+  update();
+
+  /* Photo viewer. */
+  var lb = document.querySelector('.pt-lightbox'); if (!lb) return;
+  var img = lb.querySelector('img'), title = lb.querySelector('.pt-lb-title'), count = lb.querySelector('.pt-lb-count');
+  var prev = lb.querySelector('.pt-lb-prev'), next = lb.querySelector('.pt-lb-next'), close = lb.querySelector('.pt-lb-close');
+  var photos = [], i = 0, opener = null, overflow = '';
+  function show() {
+    var p = photos[i]; img.src = p.src; img.alt = p.alt || '';
+    count.textContent = photos.length > 1 ? (i + 1) + ' / ' + photos.length : '';
+    lb.setAttribute('aria-label', title.textContent + ', photo ' + (i + 1) + ' of ' + photos.length);
+  }
+  function open(btn) {
+    photos = JSON.parse(btn.dataset.photos); i = 0; opener = btn; title.textContent = btn.dataset.title || '';
+    prev.hidden = next.hidden = photos.length < 2;
+    show(); lb.hidden = false; overflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; close.focus();
+  }
+  function shut() { lb.hidden = true; img.removeAttribute('src'); document.body.style.overflow = overflow; if (opener) opener.focus(); }
+  function step(d) { i = (i + d + photos.length) % photos.length; show(); }
+  document.querySelectorAll('.pt-cover').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  close.addEventListener('click', shut);
+  lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') shut(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+  });
+})();
+</script>
