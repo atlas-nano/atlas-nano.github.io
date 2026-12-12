@@ -18,6 +18,7 @@ sections:
           - Administration
           - Visitors
           - "Alumni: Grad Students"
+          - "Alumni: Masters Students"
           - "Alumni: Undergrads"
           - "Alumni: Visitors"
           - "Alumni: High Schoolers"
