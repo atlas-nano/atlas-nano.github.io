@@ -15,6 +15,7 @@ authors:
 - Joshua S. Figueroa
 - Shaowei Li
 date: "2024-04-16T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1021/jacs.4c00002"
 publication: "Journal of the American Chemical Society"
 publication_types: ["article-journal"]

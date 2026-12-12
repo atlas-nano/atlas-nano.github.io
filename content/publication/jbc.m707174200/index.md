@@ -9,6 +9,7 @@ authors:
 - Goddard William
 - Lawrence C. Sowers
 date: "2008-04-01T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1074/jbc.m707174200"
 publication: "Journal of Biological Chemistry"
 publication_types: ["article-journal"]

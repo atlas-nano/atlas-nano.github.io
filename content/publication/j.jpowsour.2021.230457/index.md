@@ -9,6 +9,7 @@ authors:
   - Tod Pascal
   - Ping Liu
 date: "2021-11-01T00:00:00Z"
+research_areas: [E-Storage]
 doi: "10.1016/j.jpowsour.2021.230457"
 abstract: ""
 links:

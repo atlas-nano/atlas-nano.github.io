@@ -6,6 +6,7 @@ authors:
 - Prabal K. Maiti
 - Nagarajan Vaidehi
 date: "2012-10-11T00:00:00Z"
+research_areas: [Liquids, Interfaces]
 doi: "10.1021/jp306473u"
 abstract: "DNA three-way junctions (TWJs) are important intermediates in various cellular processes and are the simplest of a family of branched nucleic acids being considered as scaffolds for biomolecular nanotechnology. Branched nucleic acids are stabilized by divalent cations such as Mg²⁺, presumably due to condensation and neutralization of the negatively charged DNA backbone. However, electrostatic screening effects point to more complex solvation dynamics and a large role of interfacial waters in thermodynamic stability.
 

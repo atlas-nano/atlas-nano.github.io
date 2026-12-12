@@ -10,6 +10,7 @@ authors:
 - Ping Liu
 - Zheng Chen
 date: "2024-01-25T00:00:00Z"
+research_areas: [E-Storage]
 doi: "10.1002/anie.202316786"
 abstract: "Achieving increased energy density under extreme operating conditions remains a major challenge in rechargeable batteries. Herein, we demonstrate an all-fluorinated ester-based electrolyte comprising partially fluorinated carboxylate and carbonate esters. This electrolyte exhibits temperature-resilient physicochemical properties and moderate ion-paired solvation, leading to a half solvent-separated and half contact-ion pair in a sole electrolyte.
 

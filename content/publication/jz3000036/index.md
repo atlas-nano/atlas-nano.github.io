@@ -8,6 +8,7 @@ authors:
 - Ga-In Lee
 - Jeung Ku Kang
 date: "2012-02-16T00:00:00Z"
+research_areas: [Liquids, E-Chem]
 doi: "10.1021/jz3000036"
 abstract: "Ionic liquids (ILs) provide an attractive medium for various chemical and redox reactions, where they are generally regarded as hydrophobic. However, Seddon et al. discovered that 4−10 wt % water absorbs into ILs that contain bulky anions, and Cammarata et al. found that the molecular state of water in ILs is dramatically different from that of bulk liquid water or that of water vapor.
 

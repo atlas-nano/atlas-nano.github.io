@@ -8,6 +8,7 @@ authors:
 - William A. Goddard
 - Seung Soon Jang
 date: "2012-08-02T00:00:00Z"
+research_areas: [Interfaces, Liquids]
 doi: "10.1021/jp301610b"
 abstract: "Technologies ranging from solvent extraction and drug delivery to tissue engineering are beginning to benefit from the unique ability of “smart polymers” to undergo controllable structural changes in response to external stimuli. The prototype is poly(N-isopropylacrylamide) (P(NIPAAm)) which exhibits an abrupt and reversible hydrophilic to hydrophobic transition above its lower critical solution temperature (LCST) of ∼305 K.
 

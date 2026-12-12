@@ -4,6 +4,7 @@ authors:
 - Tod Pascal
 - William A. Goddard
 date: "2014-06-05T00:00:00Z"
+research_areas: [Liquids, Interfaces]
 doi: "10.1021/jp410861h"
 abstract: "We examine the thermodynamics of the liquid−vapor interface by direct calculation of the surface entropy, enthalpy, and free energy from extensive molecular dynamics simulations using the two-phase thermodynamics (2PT) method. Results for water, acetonitrile, cyclohexane, dimethyl sulfoxide, hexanol, N-methyl acetamide, and toluene are presented.
 

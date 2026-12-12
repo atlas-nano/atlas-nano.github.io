@@ -13,6 +13,7 @@ authors:
   - William A. Goddard
   - Tod Pascal
 date: "2022-02-01T00:00:00Z"
+research_areas: [Liquids, Interfaces]
 doi: "10.1016/j.xcrp.2021.100723"
 abstract: ""
 links:

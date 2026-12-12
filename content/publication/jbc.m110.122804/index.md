@@ -8,6 +8,7 @@ authors:
 - Nemani V. Prasadarao
 - William A. Goddard
 date: "2010-11-01T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1074/jbc.m110.122804"
 publication: "Journal of Biological Chemistry"
 publication_types: ["article-journal"]

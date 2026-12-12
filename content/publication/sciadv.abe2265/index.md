@@ -17,6 +17,7 @@ authors:
 - Christian Spielmann
 - Michael Zuerch
 date: "2021-05-21T00:00:00Z"
+research_areas: [Spectroscopy]
 doi: "10.1126/sciadv.abe2265"
 abstract: "The lack of available table-top extreme ultraviolet (XUV) sources with high enough fluxes and coherence properties has limited the availability of nonlinear XUV and x-ray spectroscopies to free-electron lasers (FELs). Here, we demonstrate second harmonic generation (SHG) on a table-top XUV source by observing SHG near the Ti M₂,₃ edge with a high-harmonic seeded soft x-ray laser. Furthermore, this experiment represents the first SHG experiment in the XUV.
 

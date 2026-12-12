@@ -14,6 +14,7 @@ authors:
 - Tod Pascal
 - Zheng Chen
 date: "2025-04-07T00:00:00Z"
+research_areas: [E-Storage]
 doi: "10.1021/acs.chemmater.4c03384"
 publication: "Chemistry of Materials"
 publication_types: ["article-journal"]

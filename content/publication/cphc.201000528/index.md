@@ -10,6 +10,7 @@ authors:
   - William A. Goddard
   - James R. Heath
 date: "2010-10-04T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1002/cphc.201000528"
 abstract: "The optimization of chemistries to enable the patterning of miniaturized DNA barcodes using microfluidics flow channels is described (see picture). Experiment and theory reveal that solvent mixtures in which counterions are strongly associated with the negatively charged DNA oligomers may be harnessed to produce high quality, high density DNA microarray patterns over a large area."
 links:

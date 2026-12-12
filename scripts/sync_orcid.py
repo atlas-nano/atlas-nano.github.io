@@ -10,6 +10,11 @@ Lab members are linked automatically: an author whose name matches any entry in 
 display `title`, so Hugo puts the paper on that person's page. Add new spellings to the
 profile's `authors:` list, not to this script.
 
+New entries are tagged with `research_areas` (the Research page's short names) by matching each area's
+`keywords` against the title and abstract: up to three areas, most matches first. The areas and keywords
+are read from content/research/index.md (built-in copy below until that page exists). Auto-tags are listed
+in the summary for checking; a paper with no match is left untagged.
+
 Existing entries are never rewritten, except that --normalize-authors also swaps alias spellings
 in their `authors:` lists for the display name (e.g. "T. A. Pascal" -> "Tod Pascal").
 
@@ -22,6 +27,38 @@ UA = 'atlas-site-orcid-sync/1.0 (Hugo Blox publications sync)'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 PUB = os.path.join(ROOT, 'content', 'publication')
 AUTH = os.path.join(ROOT, 'content', 'authors')
+RESEARCH = os.path.join(ROOT, 'content', 'research', 'index.md')
+
+# Fallback for research-area tagging when content/research/index.md is absent (same short names and keywords).
+AREAS_FALLBACK = [
+    ('Liquids', ["entropy", "free energ", "phase diagram", "finite concentration", "two-phase thermodynamic", "liquid water", "of liquids", "thermodynamics of"]),
+    ('Interfaces', ["nanoparticle", "ligand", "isocyanide", "quantum dot", "au(111)", "peptide", "aggregation", "biosensing", "dendrimer", "dna", "glycosylase", "protein", "endothelial", "nanocrystal", "graphitic", "graphene", "hydrophobic", "confine", "air–water", "air-water"]),
+    ('E-Chem', ["electrode", "electrodeposition", "double layer", "solid/liquid", "solid–liquid", "catal", "water splitting", "hydrogen evolution", "batio", "ferroelectric", "co₂ reduction", "co2 reduction", "photo"]),
+    ('E-Storage', ["lithium", "li-ion", "li metal", "li+", "battery", "batteries", "electrolyte", "polysulfide", "solvation", "fast-charging", "ion transport", "vehicular transport", "organo-ionic"]),
+    ('Spectroscopy', ["second harmonic", "nonlinear", "non-linear", "free-electron", "extreme ultraviolet", "x-ray absorption", "core-level", "x-ray spectroscop", "xas", "vibrational", "infrared", "raman", "sum frequency", "sum-frequency"]),
+]
+
+
+def load_areas():
+    """[(short, [keywords])] from content/research/index.md (`short:` and `keywords: [...]` per area)."""
+    try:
+        fm = open(RESEARCH, encoding='utf-8').read().split('---')[1]
+    except (OSError, IndexError):
+        return AREAS_FALLBACK
+    out = []
+    for short, kw in re.findall(r'^\s+short:\s*(.+?)\s*$.*?^\s+keywords:\s*(\[.*?\])\s*$', fm, re.M | re.S):
+        try:
+            out.append((short.strip('"\''), json.loads(kw)))
+        except ValueError:
+            pass
+    return out or AREAS_FALLBACK
+
+
+def tag_areas(title, abstract, areas):
+    """Up to three area short names whose keywords occur in the title or abstract, most matches first."""
+    text = (title + ' ' + abstract).lower()
+    hits = [(sum(text.count(k.lower()) for k in kw), i, short) for i, (short, kw) in enumerate(areas)]
+    return [short for n, i, short in sorted(hits, key=lambda h: (-h[0], h[1])) if n][:3]
 
 
 def get_json(url, accept='application/json', tries=4):
@@ -150,7 +187,7 @@ def yq(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
-def entry(msg, doi, alias):
+def entry(msg, doi, alias, areas):
     preprint = msg.get('type') == 'posted-content'
     title = clean_text((msg.get('title') or [''])[0])
     authors = []
@@ -170,11 +207,14 @@ def entry(msg, doi, alias):
     lines = ['---', 'title: ' + yq(title), 'authors:'] + ['- ' + a for a in authors]
     if y:
         lines.append('date: "%04d-%02d-%02dT00:00:00Z"' % (y, m or 1, d or 1))
+    tags = tag_areas(title, abstract, areas)
+    if tags:
+        lines.append('research_areas: [%s]' % ', '.join(tags))
     lines.append('doi: ' + yq(doi))
     if abstract:
         lines.append('abstract: ' + yq(abstract))
     lines += ['publication: ' + yq(journal), 'publication_types: ["%s"]' % ('article' if preprint else 'article-journal'), '---', '']
-    return '\n'.join(lines), title, y, authors
+    return '\n'.join(lines), title, y, authors, tags
 
 
 def normalize_existing(files, alias, dry):
@@ -208,6 +248,7 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     alias = load_profiles()
+    areas = load_areas()
     dois, titles, files = existing_entries()
     works, nodoi = orcid_works(a.orcid)
     added, skipped, seen_names, preprints = [], [], [], []
@@ -229,7 +270,7 @@ def main():
             if pmsg:
                 msg, doi = pmsg, pub
                 preprints.append((w, pub))
-        text, title, year, authors = entry(msg, doi, alias)
+        text, title, year, authors, tags = entry(msg, doi, alias, areas)
         if seen_title(title, titles):
             skipped.append((w, 'title already on the site under another DOI'))
             continue
@@ -242,13 +283,14 @@ def main():
         dois.add(doi); dois.add(w['doi']); titles.add(norm(title))
         seen_names += authors
         members = sorted({x for x in authors if norm(x) in alias})
-        added.append((year, title, doi, slug, members))
+        added.append((year, title, doi, slug, members, tags))
         time.sleep(0.2)   # be polite to Crossref
     renamed = normalize_existing(files, alias, a.dry_run) if a.normalize_authors else []
     out = ['## ORCID sync %s%s' % (a.orcid, ' (dry run)' if a.dry_run else ''),
            '%d works on ORCID with a DOI, %d already on the site, %d added.' % (len(works), len(works) - len(added) - len(skipped), len(added)), '']
-    for y, t, d, s, mem in sorted(added, key=lambda x: -(x[0] or 0)):
-        out.append('- %s — %s (doi:%s) → `content/publication/%s/`; lab authors: %s' % (y, t, d, s, ', '.join(mem) or 'none matched'))
+    for y, t, d, s, mem, tags in sorted(added, key=lambda x: -(x[0] or 0)):
+        out.append('- %s — %s (doi:%s) → `content/publication/%s/`; lab authors: %s; research areas (auto, please check): %s'
+                   % (y, t, d, s, ', '.join(mem) or 'none matched', ', '.join(tags) or 'none — add research_areas by hand'))
     if preprints:
         out += ['', '### Preprints imported as their published version'] + ['- %s → doi:%s' % (w['doi'], p) for w, p in preprints]
     if skipped:

@@ -11,6 +11,7 @@ authors:
 - Tod Pascal
 - Andrea R. Tao
 date: "2025-07-16T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1021/acs.langmuir.5c01144"
 publication: "Langmuir"
 publication_types: ["article-journal"]

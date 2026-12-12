@@ -12,6 +12,7 @@ authors:
 - Darren J. Lipomi
 - Moon Sung Kang
 date: "2026-12-01T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1016/j.cej.2026.183290"
 publication: "Chemical Engineering Journal"
 publication_types: ["article-journal"]

@@ -12,6 +12,7 @@ authors:
   - David Prendergast
   - Miquel B. Salmeron
 date: "2018-11-28T00:00:00Z"
+research_areas: [E-Chem, Interfaces]
 doi: "10.1021/jacs.8b09743"
 abstract: ""
 links:

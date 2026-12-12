@@ -6,6 +6,7 @@ authors:
 - Tod Pascal
 - Prabal K. Maiti
 date: "2022-11-10T00:00:00Z"
+research_areas: [E-Storage, E-Chem]
 doi: "10.1103/physrevapplied.18.054031"
 abstract: "Increasing the energy density in electric double-layer capacitors (EDLCs), also known as supercapacitors, remains an active area of research. Specifically, there is a need to design and discover electrode and electrolyte materials with enhanced electrochemical storage capacity. Here, using fully atomistic molecular dynamics (MD) simulations, we investigate the performance of hyper-branched “poly(amidoamine) (PAMAM)” dendrimer as an electrolyte and an electrode coating material in a graphene-based supercapacitor.
 

@@ -6,6 +6,7 @@ authors:
 - Efthimios Kaxiras
 - Yousung Jung
 date: "2011-01-20T00:00:00Z"
+research_areas: [Interfaces, Liquids]
 doi: "10.1021/jz101391r"
 abstract: "We present extensive *ab initio* simulations of the molecular arrangements at the vapor/water interface, which provide valuable insights into the interface structure. In particular, the simulations address the controversy of whether there is a significant amount of nondonor configurations at this prototypical interface, using a novel Car-Parrinello-like *ab initio* molecular dynamics approach.
 

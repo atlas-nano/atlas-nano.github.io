@@ -3,6 +3,7 @@ title: "The stability of Seeman JX DNA topoisomers of paranemic crossover (PX) m
 authors:
 - P. K. Maiti
 date: "2004-11-16T00:00:00Z"
+research_areas: [Interfaces]
 doi: "10.1093/nar/gkh931"
 abstract: "We use molecular dynamics simulations in explicit water and salt (Na⁺) to determine the effect of varying the number of crossover points on the structure and stability of the PX65 paranemic crossover DNA molecule and its JXM topoisomers (M denotes the number of missing crossover points), recently synthesized by the Seeman group at New York University.
 
