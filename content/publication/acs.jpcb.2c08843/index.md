@@ -1,7 +1,7 @@
 ---
 title: "Decoupling Planarizing and Steric Energetics to Accurately Model the Rigidity of π-Conjugated Polymers"
 authors:
-  - Andrew T. Kleinschmidt
+  - Andrew Kleinschmidt
   - Alexander X. Chen
   - Robert Scanlon Ramji
   - Tod Pascal

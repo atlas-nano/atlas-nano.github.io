@@ -2,7 +2,7 @@
 title: "Quantifying the Effect of Intermonomer Improper Angles on Electron Delocalization in Conjugated Polymers"
 authors:
 - Robert Scanlon Ramji
-- Andrew T. Kleinschmidt
+- Andrew Kleinschmidt
 - Shruti Bhamidipati
 - Leon Zhang
 - Alexander X. Chen
