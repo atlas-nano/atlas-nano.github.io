@@ -1,0 +1,37 @@
+{{/* One research area for layouts/research/single.html.
+     Args: page, area (map from content/research/index.md), pubs (all publications, newest first), num (permalink ->
+     Publications number), number (optional, shown large), flip (figure on the left), limit (papers shown; 0 = all),
+     compact (smaller heading, for earlier work). */}}
+{{ $a := .area }}
+{{ $hits := slice }}
+{{ range .pubs }}
+  {{ $t := lower .Title }}{{ $ok := false }}
+  {{ range $a.keywords }}{{ if in $t (lower .) }}{{ $ok = true }}{{ end }}{{ end }}
+  {{ if $ok }}{{ $hits = $hits | append . }}{{ end }}
+{{ end }}
+{{ $shown := $hits }}{{ if gt .limit 0 }}{{ $shown = first .limit $hits }}{{ end }}
+{{ $fig := "" }}{{ with $a.figure }}{{ $fig = $.page.Resources.GetMatch . }}{{ end }}
+{{ $num := .num }}
+
+<section id="{{ $a.id }}" class="rp-area{{ if and .flip $fig }} rp-flip{{ end }}{{ if not $fig }} rp-nofig{{ end }}{{ if .compact }} rp-compact{{ end }}">
+  <div class="rp-head">
+    {{ with .number }}<span class="rp-num" aria-hidden="true">{{ . }}</span>{{ end }}
+    <h2>{{ $a.title }}</h2>
+  </div>
+  <div class="rp-grid">
+    <div class="rp-text">
+      <p class="rp-lede">{{ $a.text | markdownify }}</p>
+      {{ if $fig }}{{ partial "research-papers.html" (dict "shown" $shown "hits" $hits "num" $num "compact" .compact "page" .page) }}{{ end }}
+    </div>
+    {{ if $fig }}
+      {{ $img := $fig }}{{ if gt $fig.Width 1200 }}{{ $img = $fig.Resize "1200x" }}{{ end }}
+      <figure class="rp-fig">
+        <div class="rp-card"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+          alt="{{ $a.caption | plainify }}" loading="lazy"></div>
+        {{ with $a.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+      </figure>
+    {{ else }}
+      {{ partial "research-papers.html" (dict "shown" $shown "hits" $hits "num" $num "compact" .compact "page" .page) }}
+    {{ end }}
+  </div>
+</section>

@@ -1,0 +1,17 @@
+{{/* Paper list for a research area. Args: shown, hits, num (permalink -> number), compact, page. */}}
+{{ $num := .num }}
+{{ with .shown }}
+<div class="rp-papers">
+  <h3>{{ if $.compact }}Papers{{ else }}Recent papers{{ end }}</h3>
+  <ol>
+    {{ range . }}
+      {{ $v := trim (.Params.publication | default "" | markdownify | plainify | htmlUnescape) " \n\t" }}
+      <li value="{{ index $num .RelPermalink }}">
+        <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+        <span class="rp-meta">{{ with $v }}{{ . }}, {{ end }}{{ .Date.Year }}</span>
+      </li>
+    {{ end }}
+  </ol>
+  {{ if not $.compact }}<a class="rp-more" href="{{ relref $.page "/publication" }}">{{ len $.hits }} related papers · All publications →</a>{{ end }}
+</div>
+{{ end }}
