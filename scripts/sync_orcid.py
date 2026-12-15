@@ -33,7 +33,7 @@ RESEARCH = os.path.join(ROOT, 'content', 'research', 'index.md')
 AREAS_FALLBACK = [
     ('Liquids', ["entropy", "free energ", "phase diagram", "finite concentration", "two-phase thermodynamic", "liquid water", "of liquids", "thermodynamics of"]),
     ('Interfaces', ["nanoparticle", "ligand", "isocyanide", "quantum dot", "au(111)", "peptide", "aggregation", "biosensing", "dendrimer", "dna", "glycosylase", "protein", "endothelial", "nanocrystal", "graphitic", "graphene", "hydrophobic", "confine", "air–water", "air-water"]),
-    ('E-Chem', ["electrode", "electrodeposition", "double layer", "solid/liquid", "solid–liquid", "catal", "water splitting", "hydrogen evolution", "batio", "ferroelectric", "co₂ reduction", "co2 reduction", "photo"]),
+    ('E-Chem', ["electrode", "electrodeposition", "double layer", "solid/liquid", "solid–liquid", "catal", "water splitting", "hydrogen evolution", "batio3", "batio₃", "barium titanate", "ferroelectric", "co₂ reduction", "co2 reduction", "photo"]),
     ('E-Storage', ["lithium", "li-ion", "li metal", "li+", "battery", "batteries", "electrolyte", "polysulfide", "solvation", "fast-charging", "ion transport", "vehicular transport", "organo-ionic"]),
     ('Spectroscopy', ["second harmonic", "nonlinear", "non-linear", "free-electron", "extreme ultraviolet", "x-ray absorption", "core-level", "x-ray spectroscop", "xas", "vibrational", "infrared", "raman", "sum frequency", "sum-frequency"]),
 ]
