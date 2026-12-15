@@ -31,7 +31,7 @@ areas:
     figure: interfacial-spectroscopy.png
     text: "We study chemistry at electrified interfaces and on catalyst surfaces. Operando, interface-sensitive X-ray absorption combined with first-principles simulation shows how the electric double layer is structured at electrodes, and the atom-transfer mechanism by which copper electrodeposits on gold. With atomically sharp ferroelectric BaTiO₃ films we have shown how switching the polarization changes surface electronic states and hydrogen-evolution activity, and we identify the active states of MoS₂ during CO₂ reduction."
     caption: "Oxygen K-edge X-ray absorption of water at a Pt electrode: theory (left) for pure water and low and high sulfate concentration, simulated double-layer structures (centre), and experiment (right) at open circuit, +0.5 V and +1.1 V."
-    keywords: ["electrode", "electrodeposition", "double layer", "solid/liquid", "solid–liquid", "catal", "water splitting", "hydrogen evolution", "batio", "ferroelectric", "co₂ reduction", "co2 reduction", "photo"]
+    keywords: ["electrode", "electrodeposition", "double layer", "solid/liquid", "solid–liquid", "catal", "water splitting", "hydrogen evolution", "batio3", "batio₃", "barium titanate", "ferroelectric", "co₂ reduction", "co2 reduction", "photo"]
   - id: e-storage
     short: E-Storage
     title: "Electrolytes and Energy Storage"
