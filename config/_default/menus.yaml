@@ -16,6 +16,9 @@ main:
   - name: Publications
     url: publication
     weight: 40
+  - name: Codes/Data
+    url: codes
+    weight: 45
   - name: Contact
     url: contact
     weight: 50

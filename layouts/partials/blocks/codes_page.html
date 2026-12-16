@@ -1,0 +1,61 @@
+{{/* Custom block: codes_page (content/codes/index.md). The group's open code and data on GitHub.
+     content.eyebrow, content.title_lead, content.title_accent, content.text (markdown)
+     content.org_url, content.org_label  -> GitHub organization button
+     content.repos: [{name, url, text}]  -> one card per repository
+     Styles are kept in this file so the block is self-contained (light and dark). */}}
+{{ $c := .wcBlock.content }}
+
+<div class="col-12 cdp">
+  <header class="cdp-head">
+    <div>
+      {{ with $c.eyebrow }}<div class="cdp-eyebrow">{{ . }}</div>{{ end }}
+      <h1 class="cdp-title">{{ $c.title_lead }} <span>{{ $c.title_accent }}</span></h1>
+      <div class="cdp-lede">{{ $c.text | markdownify }}</div>
+    </div>
+    {{ with $c.org_url }}
+    <a class="btn btn-outline-primary btn-lg cdp-org" href="{{ . }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> {{ $c.org_label | default "GitHub" }} →</a>
+    {{ end }}
+  </header>
+
+  {{ with $c.repos }}
+  <section class="cdp-repos" aria-label="Repositories">
+    {{ range . }}
+    <a class="cdp-repo" href="{{ .url }}" target="_blank" rel="noopener">
+      <span class="cdp-repo__name"><i class="fas fa-code-branch" aria-hidden="true"></i> {{ .name }}</span>
+      <span class="cdp-repo__text">{{ .text }}</span>
+      <span class="cdp-repo__more">View on GitHub →</span>
+    </a>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+
+<style>
+  .codes-section { padding: 0 !important; }
+  .codes-section > .container { max-width: none; padding: 0; }
+  .codes-section > .container > .row { margin: 0; }
+  .codes-section .col-12.cdp { padding: 0; }
+  .cdp { --cd-ground: #fff; --cd-surface: #f8f9fa; --cd-ink: #212529; --cd-muted: #6c757d; --cd-hairline: #dee2e6; --cd-brand: #1565c0; color: var(--cd-ink); background: var(--cd-ground); }
+  .dark .cdp { --cd-ground: #23252f; --cd-surface: #282a36; --cd-ink: #e9ecef; --cd-muted: #adb5bd; --cd-hairline: #3a3d4a; --cd-brand: #90caf9; }
+  .cdp-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; padding: 64px 56px 40px; border-bottom: 1px solid var(--cd-hairline); }
+  .cdp-eyebrow { font-family: var(--font-family-monospace); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--cd-muted); margin-bottom: 18px; }
+  .cdp-title { margin: 0 0 18px; font-size: clamp(44px, 6vw, 64px); line-height: .95; font-weight: 700; letter-spacing: -.04em; color: var(--cd-ink); }
+  .cdp-title span { color: var(--cd-brand); }
+  .cdp-lede { font-size: 20px; line-height: 1.55; color: var(--cd-muted); max-width: 52ch; }
+  .cdp-lede p { margin: 0; }
+  .cdp-org { margin-left: auto; }
+  .dark .cdp .btn-outline-primary { color: var(--cd-brand); border-color: var(--cd-brand); }
+  .dark .cdp .btn-outline-primary:hover { color: var(--cd-ground); background: var(--cd-brand); }
+  .cdp-repos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 48px 56px 72px; background: var(--cd-surface); }
+  .cdp-repo { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 22px; border: 1px solid var(--cd-hairline); border-radius: 4px; background: var(--cd-ground); color: var(--cd-ink) !important; text-decoration: none !important; transition: border-color .2s ease, transform .2s ease; }
+  .cdp-repo:hover, .cdp-repo:focus-visible { border-color: var(--cd-brand); transform: translateY(-2px); }
+  .cdp-repo__name { font-family: var(--font-family-monospace); font-size: 16px; font-weight: 600; color: var(--cd-brand); }
+  .cdp-repo__text { font-size: 15px; line-height: 1.55; color: var(--cd-muted); }
+  .cdp-repo__more { margin-top: auto; padding-top: 10px; font-size: 14px; color: var(--cd-brand); }
+  @media (max-width: 991.98px) {
+    .cdp-head, .cdp-repos { padding-left: 24px; padding-right: 24px; }
+    .cdp-org { margin-left: 0; }
+    .cdp-repos { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cdp-repo { transition: none; } }
+</style>
